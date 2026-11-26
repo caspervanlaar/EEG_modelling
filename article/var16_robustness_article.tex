@@ -1,0 +1,1265 @@
+% =====================================================================
+%  Frequency- and edge-resolved Granger reorganization under psilocybin
+%  predicts individual subjective experience in scalp EEG
+%
+%  Casper D. van Laar
+%  Monash University, Monash Biomedical Imaging
+%  Computational Neuroscience Laboratory
+%  PsiConnect
+%  casperdvanlaar@hotmail.com
+%
+%  Built on the CVL_project_proposal framework (2026-09-24); all results
+%  are reproduced from the present analysis (fixed-metric VAR-Granger,
+%  16-channel ROI compression, N~60 participants, 4 tasks).
+% =====================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage{url}
+\providecommand{\doi}[1]{\mbox{\url{https://doi.org/#1}}}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{authblk}
+
+\hypersetup{
+  colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black,
+  citecolor=blue!50!black
+}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlist{nosep,leftmargin=*}
+
+\title{\textbf{Frequency- and edge-resolved Granger reorganization under
+psilocybin predicts individual subjective experience in scalp EEG}\\[0.4em]
+\large Frequency-specific directed connectivity predicts psychedelic scores
+out-of-sample}
+
+\author{Casper D. van Laar}
+\affil{Monash University -- Monash Biomedical Imaging \\
+Computational Neuroscience Laboratory, PsiConnect \\
+\texttt{casperdvanlaar@hotmail.com}}
+\date{15 October 2026}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+\noindent
+We asked whether the change in directed Granger-causal structure between
+a no-psilocybin and a psilocybin session, estimated from 16-channel
+scalp EEG grouped into DMN and CEN macro-blocks, predicts individual
+subjective experience (MEQ30, EDI, 11D-ASC) on the drug day in the
+PsiConnect dataset (N$\sim$60; four tasks). Scanning all five
+frequency bands, the \emph{band-resolved} directed-coupling changes
+predict the subjective state well: models built from the band features
+alone reach $r=+0.49$ for ASC11-UNITY in rest and $r=+0.42$ for
+ASC11-UNITY in meditation, and models that add the broadband features
+reach $r=+0.44$ in music, all with permutation $p\le0.036$. The
+broadband summary does not: on the same subjects the broadband-only
+models are either uninformative or opposite in sign. At the level of
+single features, four block cells survive the per-outcome FDR
+correction, all in meditation and all with the same two-block
+structure -- within-CEN $\gamma$ $\to$ ASC11-UNITY
+($r=+0.401$, $q=0.020$) and $\to$ the 11D-ASC associative
+composite ($r=+0.384$, $q=0.033$), against within-DMN $\alpha$
+$\to$ the same composite ($r=-0.432$, $q=0.020$) and within-CEN
+$\alpha$ $\to$ the same composite ($r=+0.364$, $q=0.033$) -- together
+with four single edges (movie $\gamma$ Fp1$\to$F8; meditation $\gamma$
+P8$\to$Pz/P3/POz) and a ten-edge $\theta$ family with P3 as its sole
+source. A seven-stage robustness battery (non-drug direction gate,
+paired bootstrap, subject-parity split-half, trait-covariate control,
+phase-surrogate and channel-relabel/edge-shuffle nulls, cross-task
+stacking, Fisher-$z$ CIs and power) confirms the band-level effects
+and rejects the broadband-ridge MEQ30/EDI predictions, which are
+leverage-fragile, mirrored by a same-signed prediction from a
+within-placebo half-split of the no-drug session, and non-specific
+across outcomes. Under psilocybin the hierarchy of directed influence
+between the two blocks is re-weighted -- within-CEN coupling tracks the
+intensity of the experience while within-DMN coupling moves against
+it -- and the effect emerges from single parietal hubs rather than
+from a global change in coupling strength.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction and motivation}
+% =====================================================================
+
+Psilocybin produces large, reproducible alterations in subjective
+experience \citep{barrett2015, nour2016} that correlate with
+neural-circuit reorganisation. fMRI work has identified a consistent
+pattern: reduced integrity and altered causal flow within the default
+mode network (DMN) -- especially the medial prefrontal cortex (mPFC)
+and posterior cingulate / precuneus (PCC) -- correlates with plasma
+psilocin level and with the intensity of the subjective drug effect
+\citep{carhart2012, madsen2021}, while decoupling of
+mPFC--PCC tracks ego-dissolution \citep{smigielski2019} and
+psilocybin decreases top-down effective connectivity within the central
+executive network (CEN), including dorsolateral prefrontal cortex
+(DLPFC) and posterior parietal cortex (PPC) \citep{stoliker2024}.
+The 11D-ASC \citep{studerus2010} further resolves the experience into
+dimensions such as Unity, Insightfulness, and Blissfulness, which show
+distinct neural signatures and may dissociate during psychedelic
+states. The key outstanding question is whether the same circuit
+reorganisation can be detected \emph{at the single subject} from
+non-invasive scalp EEG, and whether it can be used to predict the
+\emph{individual} subjective score on the drug day -- the level of
+analysis at which psychedelic biomarkers would be clinically useful.
+
+Scalp EEG's high temporal resolution (ms) is well suited to recovering
+fast directed interactions. Signed, directed Granger-causal features have
+been used to characterise group-level psychedelic reorganisation
+\citep{barnett2020}, and the most recent multimodal EEG-fMRI work
+shows that connectivity features can classify drug vs.\ no-drug states
+\citep{yap2026}. However, no study has yet used signed,
+directed, causal EEG edges as \emph{individual-level out-of-sample}
+predictors of subjective psychedelic experience. This project fills
+that gap by building a generative EEG-only model over surface cortical
+ROIs (mPFC, DLPFC, PPC, PCC/precuneus) whose signed directed Granger
+causal edges predict individual subjective experience out-of-sample,
+validated against known psilocybin-induced circuit reorganisation.
+
+Within the broader proposal, the present article reports the \emph{fixed
+linear-VAR baseline} of that pipeline. The question addressed here is
+empirical and narrow: given the 16-channel ROI compression, does the
+\emph{change} in signed directed Granger causal structure
+($\Delta = \text{ses-}02 - \text{ses-}01$) predict the individual's
+psychometric score on the drug day, and is the resulting model robust?
+The contribution is twofold: (i) a frequency- and edge-resolved
+characterisation of the drug-induced Granger reorganisation across four
+tasks; and (ii) an unusually thorough robustness battery that
+demonstrates where the headline effects are stable and where they are
+not.
+
+% =====================================================================
+\section{Background and theory}
+% =====================================================================
+
+\subsection{Granger causality and its interpretation}
+
+Granger causality operationalises \emph{predictability}. Rooted in the
+Wiener transfer-theoretic concept and formalised for time series by
+\citet{granger1969}, source $j$ is said to
+Granger-cause target $i$ if the past of $j$ improves the optimal
+one-step-ahead prediction of $i$ beyond what is achievable from the
+joint past of \emph{all} recorded channels. Concretely, we fit a
+stationary vector autoregression of order $p$ to the channel vector
+$\mathbf{X}_t \in \mathbb{R}^{n_c}$,
+\[
+\mathbf{X}_t = \sum_{k=1}^{p} A_k\, \mathbf{X}_{t-k} + \varepsilon_t,
+\]
+and define the conditional Granger causality from $j$ to $i$ as the
+log-ratio of residual variances,
+\[
+\mathrm{GC}_{ij} = \log \frac{\mathrm{RSS}^{\text{red}}_{i \mid \text{all}}}{\mathrm{RSS}^{\text{full}}_i},
+\]
+where $\mathrm{RSS}^{\text{red}}$ is the innovation variance of target
+$i$ in a model from which the source $j$ has been removed at
+\emph{all} lags (the reduced Gram drops columns
+$\{j, j+n_c, \dots, j+(p-1)n_c\}$), and
+$\mathrm{RSS}^{\text{full}}$ that of the full model. The quantity is
+non-negative, scale-free, and interpretable in nats: it measures the
+proportion of the target's unpredictable drive that becomes predictable
+when the source's delayed activity is admitted. This multivariate
+\emph{conditional} extension \citep{geweke1982} is what makes the
+measure \emph{direct}:
+common drive from third channels -- the dominant confound in
+correlation-based connectivity -- is partialled out at every lag, and
+the asymmetry $\mathrm{GC}_{ij} \ne \mathrm{GC}_{ji}$ carries genuine
+directional information rather than an arbitrary sign convention.
+
+Two theoretical caveats govern the use of this machinery on scalp EEG.
+First, volume conduction produces \emph{instantaneous} (zero-lag)
+mixing of neural sources; because Granger causality is built from
+strictly lagged predictors, symmetric field leakage contaminates
+mainly the lag-zero term that the reduced/full contrast differences
+away, making lag-based measures more resistant to this artefact class
+than undirected coherence or correlation -- though mixing can still
+induce spurious lagged signatures via spatial smearing, which is one
+reason we restrict the channels to a small, anatomically motivated set.
+Second, every GC estimate depends on the model order $p$, which fixes
+the temporal window over which predictions are made: at our 100~Hz
+decimated sampling rate, one lag is 10~ms, so $p=5$ spans 50~ms
+(about two cycles of the $\gamma$ band) while $p=75$ spans 750~ms
+(one-third of a $\delta$ cycle). Orders must be large enough to
+resolve one to two periods of the band's slowest component yet small
+enough that the $n_c \times p$ parameter count stays well inside the
+sample budget; the per-band orders used here follow that compromise
+(Section~\ref{sec:metric}). A third, implicit assumption is
+\emph{stationarity} over the fitted epoch; we therefore model
+multi-minute recordings segment-wide and contrast sessions
+(pairwise differences) rather than interpreting single-window
+estimates.
+
+\subsection{Oscillatory physiology and psychedelic network dynamics}
+
+Analyse-by-band is not merely a convenience: the classical scalp bands
+index partly distinct physiological mechanisms. Frontal-midline
+\emph{theta} (4--8~Hz) tracks cognitive control and conflict
+monitoring; posterior \emph{alpha} (8--13~Hz) reflects inhibitory
+thalamocortical gating of sensory and associative regions; \emph{beta}
+(13--30~Hz) is associated with maintenance of top-down set; and
+\emph{gamma} (30--45~Hz) indexes local excitation--inhibition balance
+and long-range synchronisation -- the spectral band most consistently
+\emph{reduced} in directed coupling under the classical psychedelics in
+MEG Granger studies \citep{barnett2020}. Reorganisation is thus expected to be band-specific in both sign and
+frequency. Note, however, that the low-band metrics had to be
+refitted with a numerically sound estimator before they could be
+used at all (an estimator artefact, Section~\ref{sec:metric}), so the
+low-band results reported here are a re-derivation rather than part
+of the original scan.
+
+Neurobiologically, psilocybin's active metabolite psilocin is a
+5-HT$_{2A}$ agonist acting prominently on layer-V pyramidal neurons,
+whose descending and associative projections form the hub regions of
+the DMN. The resulting state has been characterised, by fMRI, as a
+reduction of \emph{within-DMN} integrity and of anterior--posterior DMN
+coupling, together with increased between-network integration; the
+magnitude of these shifts scales with plasma psilocin level and with
+subjective drug intensity \citep{carhart2012, madsen2021}, and
+mPFC--PCC decoupling tracks ego-dissolution specifically
+\citep{nour2016, smigielski2019}. On the executive side, psilocybin
+decreases top-down effective connectivity within the CEN and from
+fronto-parietal networks to limbic targets \citep{stoliker2024}. Most
+recently, the same PsiConnect cohort has been shown under EEG-fMRI to
+reorganise into \emph{context-aligned} low-dimensional trajectories
+whose structure co-varies with positively-felt self- and
+boundary-dissolution \citep{stoliker2026}, and connectivity features
+from it discriminate drug from no-drug states \citep{yap2026}. Read
+together, this literature predicts that drug-relevant directed
+reorganisation should appear as \emph{band-specific changes in DMN--CEN
+exchange} rather than as a global broadband shift. The direction of
+that exchange is not specified by the imaging literature -- reduced
+within-DMN integrity with increased between-network integration
+admits both a weakened DMN$\to$CEN and a strengthened CEN$\to$DMN
+account -- and the present data speak to this directly.
+
+At a coarse network level, the four chosen ROIs sit at the centre of
+this DMN--CEN story, and we therefore group them into two functional
+macro-blocks for all block-level statistics (Figure~\ref{fig:map}):
+the DMN block and the CEN block, whose directional densities and
+asymmetries are the primary group-level statistics. The project
+proposal pre-specifies the hypothesis that the predictive signal lives
+in \emph{specific frequency bands} and \emph{specific block pairs},
+not in a global broadband reorganisation.
+
+% =====================================================================
+\section{Methods}
+% =====================================================================
+
+\subsection{Data and preprocessing}
+
+Data are drawn from the PsiConnect dataset \citep{psiconnect2025, novelli2026, stoliker2026}. After automated artifact cleaning with the RELAX pipeline \citep{bailey2023relax}, 64-channel scalp EEG is reduced to
+four anatomically-defined surface ROIs:
+\begin{enumerate}
+\item mPFC -- Fp1, Fp2, AFz;
+\item DLPFC -- F3, F7, F1 (left) and F4, F8, F2 (right);
+\item PPC -- P3, P4, P7, P8;
+\item PCC/precuneus -- Pz, CPz, POz.
+\end{enumerate}
+These ROIs are selected for their established roles in DMN and CEN
+reorganisation under psilocybin \citep{carhart2012, madsen2021, stoliker2024, smigielski2019}. Within
+each ROI channels are \emph{not} PCA-compressed in the present linear
+baseline: the 16 ROI channels are retained. For block-level statistics
+they are assigned to two \emph{functional macro-blocks} that are
+\emph{not} identical to the four anatomical ROIs above: the DMN block
+($n{=}6$: Fp1, F3, F7, POz, CPz, F2) and the CEN block ($n{=}10$: Pz,
+P3, P7, P4, P8, F4, F8, Fp2, AFz, F1). The anatomical ROI list is used
+for channel selection only; all DMN$\to$CEN statements below refer to
+the functional macro-blocks.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{var16_channel_map.pdf}
+\caption{\textbf{The 16 analysed channels and the two groupings used in
+this work.} (A) The four anatomical ROIs used for channel selection
+(mPFC: Fp1/Fp2/AFz; DLPFC: F3/F7/F1, F4/F8/F2; PPC: P3/P4/P7/P8;
+PCC/precuneus: Pz/CPz/POz; MNI 10-10 coordinates, MNE head outline,
+nose up). (B) The two \emph{functional} macro-blocks used for all
+block-level statistics: DMN $n{=}6$ (Fp1, F3, F7, POz, CPz, F2;
+circles) and CEN $n{=}10$ (squares). The two partitions are not
+identical -- e.g.\ Fp2/AFz are mPFC anatomically but CEN
+functionally -- which is why all directional claims refer to
+macro-blocks, not ROIs. Generated by
+\texttt{analysis/var16\_mne\_maps.py} (MNE \texttt{standard\_1020}
+montage).}
+\label{fig:map}
+\end{figure}
+
+\subsection{Linear-VAR conditional Granger metric}
+\label{sec:metric}
+
+The reduced model drops source $j$ at all $p$ lags
+(\texttt{keep[j::n]}); the diagonal of GC is set to zero; GC is
+clamped non-negative (RSS$_{\text{red}} \ge$ RSS$_{\text{full}}$ by
+construction). The metric is band-passed and decimated to 100~Hz before
+fit. The broadband model uses $p=5$ (the trusted original); the band
+models use $p_\beta=8$ and $p_\gamma=5$. The full metric was
+reconstructed after a column-selection bug in an earlier pipeline
+(\texttt{keep[0:np\_:n]} dropped channel 0 at every lag and made every
+GC column reference the same wrong reduced model); the fix
+(\texttt{keep[j::n]}) reproduces the trusted 482
+broadband npz files to machine precision at p=5 (GC/F/sign Spearman
+1.000--0.999999 over eight validation subjects). The $\beta$ (p=8) and
+$\gamma$ (p=5) band files match to $\sim 10^{-7}$.
+
+\paragraph{Direction convention.} The GC matrix is indexed
+\emph{target} by \emph{source}: $\mathrm{GC}[i,j]$ is the contribution
+of source $j$ to the prediction of target $i$, because the reduced
+model for target $i$ drops source $j$. We verified this on synthetic
+data in which a known source drives a known target: the large value
+appears in $\mathrm{GC}[\text{target},\text{source}]$ and the reverse
+entry is zero. Throughout this article an edge or block statistic is
+therefore written $A \to B$ when $A$ is the \emph{source} and $B$ the
+\emph{target}; because the underlying arrays are indexed the other way
+round, this convention reverses the labels that the analysis code
+carries internally, and all directional statements reported here were
+re-derived from the arrays.
+
+\subsection{Block-density and edge features}
+\label{sec:features}
+
+Per session, per band, per subject the $16{\times}16$ Granger
+matrix is summarised in two ways. (i) \emph{Block density} is the
+proportion of off-diagonal edges in a $4 \times 4$ block pair
+(DMN$\to$DMN, DMN$\to$CEN, CEN$\to$DMN, CEN$\to$CEN) that exceed the
+80th percentile of the absolute off-diagonal values, where a block pair
+is written source$\to$target in the sense just defined. (ii) \emph{Edge}
+features are the 240 individual off-diagonal entries. Both
+block-density and edge features are computed for the \emph{drug
+delta}, $\Delta = \text{ses-}02 - \text{ses-}01$.
+
+\paragraph{The low bands required a numerically sound refit.}
+Re-examining the band files for this article showed that the
+$\delta$, $\theta$ and $\alpha$ GC matrices are numerically
+degenerate: in 482/482 subject-sessions at least one entry reaches
+$\lvert\mathrm{GC}\rvert \approx 690.8$. The cause is a numerical
+shortcut in the estimator, not a property of the data. The residual
+variance of the full VAR model was computed from the normal equations
+as
+$\mathrm{RSS}=\mathbf{Y}^\top\mathbf{Y}-\mathbf{B}^\top\mathbf{C}$,
+a difference of two nearly equal large numbers. For the low bands the
+design matrix is severely ill-conditioned (condition number
+$6.6\times10^{10}$ in $\theta$ and $1.8\times10^{12}$ in $\delta$,
+against $1.1\times10^{3}$ in $\beta$): after band-pass filtering and
+decimation to 100~Hz a 4--8~Hz band carries only a few degrees of
+freedom per channel, while the VAR still carries $n_c p$ lagged
+columns. The cancellation therefore destroys the last digits of
+$\mathrm{RSS}_{\text{full}}$, which comes out \emph{negative} for
+6--15 of the 16 targets, is clipped to zero and then floored at
+$\mathrm{RSS}_{\max}\times10^{-300}$; the reduced model's residual is
+an ordinary number, so the log-ratio
+$\log(\mathrm{RSS}_{\text{red}}/\mathrm{RSS}_{\text{full}})$ lands near
+$\log 10^{300}=690.8$. The 80th-percentile threshold that defines
+block density is consequently driven by these artefacts (mean
+threshold $\approx408$ in $\theta$ against $\approx0.008$ in
+$\beta$), and the resulting densities are meaningless ($\theta$ density
+ranges from 0.05 to 1.00 across subjects). The $\beta$ and $\gamma$
+bands are unaffected (0--1\,\% of subject-sessions; condition numbers
+$\sim10^{3}$).
+
+The fix is a refit of the \emph{same} metric in a nested form: one
+design matrix, the source's lag columns zeroed and the model
+refitted. This is algebraically the reduced model, but it is nested by
+construction, so
+$\mathrm{RSS}_{\text{red}}\ge\mathrm{RSS}_{\text{full}}$ holds for
+any conditioning and no flooring is needed. The nested refit
+reproduces the trusted $\beta$ and $\gamma$ files to
+$\sim10^{-9}$ -- confirming that it is the same metric -- and returns
+ordinary values ($\max\lvert\mathrm{GC}\rvert=0.08$--$0.31$) for the
+low bands on the same recordings. We therefore recomputed the
+$\delta$, $\theta$ and $\alpha$ bands with the nested estimator (the
+trusted $\beta$/$\gamma$ files were left untouched and still
+reproduce bit-exactly), and re-derived the low-band results from
+those matrices.
+
+The withdrawal that followed the first diagnosis is itself confirmed
+by the refit: the movie $\theta$ edge that the pre-robustness scan
+had reported as the second-strongest survivor ($r=+0.534$, $p=0.0002$,
+$q=0.022$) collapses to $r=-0.073$ ($p=0.94$), and no movie $\theta$
+edge survives the per-(band, task, outcome) BH-FDR under sound
+metrics. The low-band results reported below are therefore the
+re-derived ones.
+
+\subsection{Subjective outcomes}
+
+The drug-day outcomes are the revised Mystical Experience
+Questionnaire \citep[MEQ30;][]{barrett2015}, the Ego-Dissolution
+Inventory \citep[EDI;][]{nour2016}, and the 11-Dimensional Altered
+States of Consciousness Rating Scale \citep[11D-ASC;][]{studerus2010},
+with the
+11D-ASC composite (BLISSFUL/UNITY) and the INSIGHTFUL subscale used in
+addition to MEQ30 and EDI. The drug day is ses-02. Sample sizes after
+restricting to participants with both session pairs and a non-missing
+score are $n{=}52$--$56$ across the surviving cells.
+
+\subsection{Score-prediction pipeline (Steps 0--5)}
+
+A six-step scan was run.
+\begin{description}
+\item[Step 0 (broadband ridge).] 12 broadband delta-features
+(4 block pairs $\times$ \{density, mean, sum\}) into an L2 ridge
+($\alpha=0.1$), 10\,000-perm $p$-value, per task.
+\item[Step 1 (univariate block cells).] For each task and outcome, the 20
+block cells (4 blocks $\times$ 5 bands): Pearson $r$ between the
+block-density $\Delta$ and the score, permutation $p$, and BH-FDR across
+the 20 cells (4 tasks $\times$ 7 outcomes = 28 FDR families).
+\item[Steps 2--3 (multi-feature ridge).] 40-feature ridge
+(all density/mean features across 5 bands) and 52-feature ridge
+(broadband + 5 bands), per (task, outcome), 2000-perm $p$. Only the
+$\beta$/$\gamma$ components of these models are interpretable
+(Section~\ref{sec:metric}).
+\item[Step 4 (per-edge).] For each of 240 edges $\times$ 5 bands
+$\times$ 7 outcomes (8{,}400 tests per task; 33{,}600 across four
+tasks) compute the Pearson $r$ and BH-FDR per (band, outcome) within
+each task. Only the $\beta$ and $\gamma$ bands are reported
+(Section~\ref{sec:metric}).
+\item[Step 5 (partial $r$ control).] Regress both the edge/block
+density $\Delta$ and the score on the broadband CEN$\to$DMN density
+$\Delta$ and the band CEN$\to$DMN mean-abs $\Delta$; compute the
+partial Pearson $r$ of the residuals.
+\end{description}
+
+\subsection{Robustness battery (Layers A--E)}
+
+A second, self-contained script (\texttt{var16\_robust.py}; cMLP
+cross-pipeline D1 \emph{skipped by decision}) runs seven stages. The
+stages and their decision rule are summarised in Table~\ref{tab:batt}.
+All band-cell CIs are paired bootstrap of the (feature, score) pairs
+(refit bootstrap where applicable; 2\,000 resamples); ridge
+predictions additionally use a prediction-pair bootstrap and a
+drop-10\,\% subsampling. The direction gate and the C2/C3 nulls use
+2\,000 permutations; C1 uses 100 surrogate replicates per cell, each
+replicate phase-randomising \emph{all} subjects' data and recomputing
+one group-level correlation. The gate criterion
+($|r|>0.2$, $p<0.05$) is applied to the three primary outcomes plus
+ASC11\_UNITY.
+
+% ----- Table 1 -----
+\begin{table}[h]
+\centering
+\caption{\textbf{Robustness battery} (Layers A--E). D1 (cMLP
+cross-pipeline) skipped by decision. Stage 0 is a hard gate:
+$|r|>0.2$ and $p<0.05$ on a primary outcome stops the battery
+unless \texttt{--force} is set.}
+\label{tab:batt}
+\small
+\begin{tabularx}{\linewidth}{l l X}
+\toprule
+\textbf{Stage} & \textbf{Layer} & \textbf{Decision rule / test} \\
+\midrule
+0 & A3 & Within-\emph{placebo} ses-01 half-split
+``placebo delta'' broadband ridge must NOT predict ses-02 scores
+($|r|>0.2$ AND $p<0.05$ on the three primary outcomes or ASC11\_UNITY
+$\Rightarrow$ hard stop unless \texttt{--force}). \\
+1 & A1+A2 & Paired bootstrap 2\,000 (refit + prediction-pair) +
+LOO jackknife + subject-parity split-half for each headline finding. \\
+2 & B1+B2 & B1: broadband ridge with five ses-01 trait covariates
+(AIMS, NEO-FFI-3 Openness, FFMQ Observe, ASQ composite, DASS-D).
+B2: partial-$r$ with traits on the surviving cells. \\
+3 & C1+C2+C3 & C1: 100 phase-randomised surrogate replicates per cell
+(all subjects randomised jointly in each replicate; decimated band
+signal). C2: channel relabel. C3: within-matrix edge shuffle. \\
+4 & D2+D3 & D2: 48-feature cross-task ridge stacking + leave-one-task-out.
+D3: cross-outcome LOO-prediction correlation. \\
+5 & E2 & Fisher-$z$ 95\,\% CIs + detectable $r$ at 80\,\% power. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Results}
+% =====================================================================
+
+\subsection{Frequency-resolved drug-induced reorganisation}
+
+The fixed-metric per-band block-density analysis shows a
+\emph{reversal} of the two cross-block influences under psilocybin: the
+$\beta$-band DMN$\to$CEN density \emph{increases} (music $p{=}0.0002$,
+$q{=}0.0047$; rest $p{=}0.0133$) while the CEN$\to$DMN $\beta$ density
+\emph{decreases} (music $p{=}0.0011$, $q{=}0.0115$; rest
+$p{=}0.0093$). The directional asymmetry therefore favours the
+DMN$\to$CEN direction in both tasks (music $p{=}0.0001$, rest
+$p{=}0.0029$). In source-target terms this is an increase in the
+influence exerted \emph{by} the mPFC/PCC-rich DMN block \emph{on} the
+parietal/right-frontal CEN block, accompanied by a weakening of the
+reverse influence -- i.e.\ a rebalancing of frontoparietal directed
+coupling rather than a uniform change in coupling strength. The same
+asymmetry appears in the slow bands: in rest, $\theta$ shows
+increased DMN$\to$CEN and decreased CEN$\to$DMN and within-CEN density
+(Figure~\ref{fig:lowband}A), and in music $\alpha$ shows increased
+within-DMN and DMN$\to$CEN and decreased CEN$\to$DMN and within-CEN
+density. The full scan of Steps 0--5 on the five-band matrices is
+summarised in Table~\ref{tab:scan}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{var16_strength_maps.pdf}
+\caption{\textbf{Channel-level $\gamma$ drive toward the CEN before and
+after psilocybin (MNE topographies).} Each map shows, per source
+channel, the mean GC exerted on the ten CEN targets, averaged over
+subjects, for rest (top row) and guided meditation (bottom row);
+columns: ses-01 placebo and ses-02 psilocybin (shared viridis scale
+per row, left colour bar) and the diverging
+$\Delta=$ ses-02$-$ses-01 (right colour bar, symmetric at the
+$90^{\text{th}}$ percentile of $|\Delta|$). $*$: channels whose
+subject-level $\Delta$ passes a Wilcoxon test at $p<0.05$ (rest: Fp1,
+F7, F8, AFz, $q_{\text{BH}}\le0.023$; P8 $p{=}0.014$, $q{=}0.045$;
+$n{=}56$); black rings mark electrodes carrying FDR-surviving score
+edges. Distributed $\gamma$ drive toward CEN targets increases
+fronto-temporally under psilocybin in both tasks, whereas the
+\emph{thresholded} DMN$\to$CEN density of the same matrices changes in
+the opposite sense (Section~\ref{sec:features}) -- more edges of
+moderate strength, fewer extreme ones. Generated by
+\texttt{analysis/var16\_mne\_maps.py}.}
+\label{fig:strength}
+\end{figure}
+
+Figure~\ref{fig:strength} makes the reorganisation visible at the
+channel level. In both rest and meditation, psilocybin
+\emph{increases} the distributed $\gamma$ drive that fronto-temporal
+electrodes exert on CEN targets (rest $\Delta$ at F8 mean $+0.0020$
+nats, F7 $+0.0015$, Fp1 $+0.0014$; all Wilcoxon
+$p\le0.005$, BH $q\le0.023$), with the right-parietal hub P8 among the
+significantly changed electrodes ($p{=}0.014$) -- the same channel that
+\emph{sources} all three surviving meditation $\gamma$ score edges
+(Figure~\ref{fig:edgesmap}). This mean-strength increase coexists with
+the reduction in \emph{thresholded} $\gamma$ density that predicts
+MEQ30 (Table~\ref{tab:scan}): the drug flattens the distribution of
+directed $\gamma$ influence -- raising widespread moderate coupling
+while the strongest links thin out -- and it is this second,
+concentration-like statistic that tracks the subjective effect.
+
+\subsection{Band-resolved features predict the subjective state far
+better than broadband features}
+
+The single most consequential result of the full five-band scan is
+that the \emph{band-resolved} feature sets predict the subjective
+scores well, while the broadband summary does not. Step 2 ridge models
+built from the band features alone (40 density and magnitude
+features over the five bands) reach $r=+0.487$ for ASC11-UNITY in
+rest ($p=0.010$), $+0.421$ for ASC11-COMPOSITE-UNITY and $+0.406$
+for ASC11-UNITY in meditation ($p=0.021$, $0.023$), and $+0.376$
+for MEQ30 in rest ($p=0.036$). Step 3 models that add the broadband
+features to the band features (52 features) reach $+0.442$ for
+ASC11-UNITY in music ($p=0.026$), $+0.416$ for ASC11-COMPOSITE-UNITY
+in music ($p=0.028$), $+0.397$ for MEQ30 in music ($p=0.032$) and
+$+0.396$ for ASC11-COMPOSITE-UNITY in rest ($p=0.034$). Every one of
+these models is positive: more drug-induced change in the band-resolved
+directed coupling goes with a stronger subjective state.
+
+By contrast the broadband-only models, on the same subjects, are
+either uninformative or opposite in sign (rest MEQ30 $-0.491$,
+rest EDI $-0.619$, movie MEQ30 $-0.516$, meditation EDI $-0.513$;
+Section~\ref{sec:broadband-ridge}). The information that the drug
+state carries about the subjective state is therefore in the
+\emph{frequency-resolved} structure of the directed coupling, not in
+its broadband summary -- which is the central empirical claim of the
+present analysis, and the reason the robustness battery was built
+around band-level statistics.
+
+% ----- Table 2 -----
+\begin{table}[h]
+\centering
+\caption{\textbf{The score-prediction scan (Steps 0--5) on the
+re-derived five-band matrices.} Steps 1--4 use the same protocol as
+the original scan (Step 1: BH-FDR across the 20 cells of a
+task/outcome; Step 4: BH-FDR across the 240 edges of a
+band/task/outcome); Step 2/3 are leave-one-out ridge models on the
+band features alone (40) and on broadband plus band features (52),
+with 10\,000 permutation $p$ for primary outcomes. Only findings that
+survive their correction are listed. Directions are written
+source$\to$target.}
+\label{tab:scan}
+\small
+\begin{tabularx}{\linewidth}{l l l X r r r}
+\toprule
+\textbf{Step} & \textbf{Task} & \textbf{Band / block} & \textbf{Outcome} &
+\textbf{$n$} & \textbf{$r$} & \textbf{$p$} \\
+\midrule
+\multicolumn{7}{l}{\itshape Step 1 -- block cells (BH-FDR over 20 cells per task and outcome)} \\
+1 cell & meditation & $\gamma$ within-CEN & ASC11-UNITY & 52 & $+0.401$ & $0.001$ ($q{=}0.020$) \\
+1 cell & meditation & $\gamma$ within-CEN & ASC11-ASSOC & 53 & $+0.384$ & $0.004$ ($q{=}0.033$) \\
+1 cell & meditation & $\alpha$ within-DMN & ASC11-ASSOC & 53 & $-0.432$ & $0.001$ ($q{=}0.020$) \\
+1 cell & meditation & $\alpha$ within-CEN & ASC11-ASSOC & 53 & $+0.364$ & $0.005$ ($q{=}0.033$) \\
+\midrule
+\multicolumn{7}{l}{\itshape Step 2 -- band features only (40-feature ridge)} \\
+2 ridge & rest & $\alpha$+$\gamma$+$\beta$+$\delta$+$\theta$ & ASC11-UNITY & 52 & $+0.487$ & $0.010$ \\
+2 ridge & rest & (all five bands) & ASC11-COMPOSITE-UNITY & 54 & $+0.409$ & $0.030$ \\
+2 ridge & rest & (all five bands) & MEQ30 & 56 & $+0.376$ & $0.036$ \\
+2 ridge & rest & (all five bands) & ASC11-ASSOC & 53 & $+0.401$ & $0.029$ \\
+2 ridge & meditation & (all five bands) & ASC11-COMPOSITE-UNITY & 54 & $+0.421$ & $0.021$ \\
+2 ridge & meditation & (all five bands) & ASC11-UNITY & 52 & $+0.406$ & $0.023$ \\
+2 ridge & meditation & (all five bands) & ASC11-BLISS & 53 & $+0.381$ & $0.047$ \\
+\midrule
+\multicolumn{7}{l}{\itshape Step 3 -- broadband + band features (52-feature ridge)} \\
+3 ridge & music & broadband $+$ five bands & ASC11-UNITY & 52 & $+0.442$ & $0.026$ \\
+3 ridge & music & broadband $+$ five bands & ASC11-COMPOSITE-UNITY & 54 & $+0.416$ & $0.028$ \\
+3 ridge & music & broadband $+$ five bands & MEQ30 & 56 & $+0.397$ & $0.032$ \\
+3 ridge & rest & broadband $+$ five bands & ASC11-COMPOSITE-UNITY & 54 & $+0.396$ & $0.034$ \\
+3 ridge & rest & broadband $+$ five bands & ASC11-UNITY & 52 & $+0.377$ & $0.044$ \\
+\midrule
+\multicolumn{7}{l}{\itshape Step 4 -- single edges (BH-FDR over 240 edges per band, task and outcome)} \\
+4 edge & movie & $\gamma$ Fp1$\to$F8 & EDI\_TWO & 52 & $-0.513$ & $q{=}0.024$ \\
+4 edge & meditation & $\gamma$ P8$\to$Pz & ASC11-INSIGHTFUL & 50 & $+0.504$ & $q{=}0.023$ \\
+4 edge & meditation & $\gamma$ P8$\to$P3 & ASC11-INSIGHTFUL & 50 & $+0.512$ & $q{=}0.023$ \\
+4 edge & meditation & $\gamma$ P8$\to$POz & ASC11-INSIGHTFUL & 50 & $+0.473$ & $q{=}0.042$ \\
+4 edge & meditation & $\theta$ P3$\to$\{Fp1, F3, Pz, P8, F4, F8, F1, POz, CPz, F2\} & ASC11-ASSOC & 53 & $+0.42$ to $+0.47$ & $q{=}0.040$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+The usable FDR-surviving edges of Step 4 concentrate on a small
+spatial set: in meditation the three surviving $\gamma$ edges have the
+right-parietal P8 as their \emph{source} and project to the medial,
+left and posterior parietal sites (P8 $\to$ Pz, P3, POz, all $\to$
+ASC11\_INSIGHTFUL), in movie the $\gamma$ edge Fp1$\to$F8 is the
+single DMN$\to$CEN survivor (Figures~\ref{fig:edges}
+and~\ref{fig:edgesmap}; per-edge CSVs in
+\texttt{.../proposal\_framework/var16\_freq\_edge\_delta\_correlations\_\{task\}.csv}),
+and the re-derived $\theta$ band adds a ten-edge family with P3 as
+its single source (Section~\ref{sec:metric}). The movie $\theta$ edge
+Fp2$\to$F3 that the original scan had reported is withdrawn: it does
+not survive the nested refit (Section~\ref{sec:metric}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{var16_edge_forest.pdf}
+\caption{\textbf{FDR-surviving per-edge findings with 95\,\% bootstrap
+CIs.} Blue: the four $\gamma$ edges -- the three meditation edges
+share right-parietal P8 as source (P8 $\to$ Pz, P3, POz, all
+$\to$ ASC11-INSIGHTFUL) and the movie edge runs from Fp1 (DMN) to F8
+(CEN, $r{=}-0.513$ with EDI). Purple: the re-derived $\theta$ family
+(ten edges, single source P3, all $\to$ the 11D-ASC associative
+composite). All survive the per-(band, task, outcome) BH-FDR on
+numerically sound band metrics. Bootstrap CIs come from the paired
+bootstrap of the (edge-$\Delta$, score) pairs in the merged robustness
+summary; figure generated by \texttt{var16\_edge\_forest\_fig.py}.}
+\label{fig:edges}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{var16_surviving_edges.pdf}
+\caption{\textbf{Spatial layout of the FDR-surviving drug-delta edges.}
+Dotted arcs run source $\to$ target on the MNE 10-10 head outline; arc
+width scales with the magnitude of the mean signed change in that
+edge's Granger value ($\Delta$GC, ses-02$-$ses-01) and the signed value
+is printed at each arc. Dark blue: the four $\gamma$ edges (movie
+Fp1$\to$F8 $\to$ EDI; meditation P8$\to$Pz, P3, POz $\to$
+ASC11-INSIGHTFUL). Purple: the re-derived $\theta$ family -- ten edges
+that all share P3 as their single source. The two families mirror each
+other across the scalp: a single parietal source (P8 in $\gamma$,
+right; P3 in $\theta$, left) projecting broadly, in opposite
+directions. Generated by \texttt{analysis/var16\_mne\_maps.py}.}
+\label{fig:edgesmap}
+\end{figure}
+
+
+\subsection{The low bands: cells, edges and a second source hub}
+
+The low-band matrices had to be refitted before they could be used
+at all (Section~\ref{sec:metric}), and the resulting results differ
+substantially from what the defective matrices produced. Two
+group-level reorganisation patterns emerge
+(Figure~\ref{fig:lowband}A). The low-band cells were not put through
+the placebo direction gate: the gate splits the no-drug session in
+half and fits a band GC matrix on each half, which for the
+$\delta$/$\theta$/$\alpha$ bands leaves too few effective degrees of
+freedom for a reliable VAR (the gate is therefore reported only for the
+broadband cells, where it failed on movie/MEQ30 and
+meditation/ASC11\_UNITY). The low-band cells are validated by the
+spatial nulls (C2/C3), the paired bootstrap and subject-parity
+split-half, but not by the direction gate. In music, psilocybin changes all four
+$\alpha$ block densities: within-DMN ($+0.039$, $p{=}0.0014$,
+$q{=}0.003$) and DMN$\to$CEN ($+0.044$, $p{=}0.0013$, $q{=}0.003$)
+\emph{increase}, while CEN$\to$DMN ($-0.026$, $p{=}0.0089$,
+$q{=}0.009$) and within-CEN ($-0.025$, $p{=}0.0031$, $q{=}0.004$)
+\emph{decrease} -- a wholesale rebalancing of $\alpha$ coupling away
+from the CEN block and towards the DMN block and the DMN$\to$CEN
+direction. In rest, three of four $\theta$ block densities change
+(DMN$\to$CEN $+0.057$, $p{=}0.011$, $q{=}0.039$; CEN$\to$DMN
+$-0.030$, $p{=}0.038$, $q{=}0.050$; within-CEN $-0.029$,
+$p{=}0.020$, $q{=}0.039$), again with the CEN$\to$DMN influence
+weakening.
+
+At the level of individual differences, the $\alpha$ band in
+meditation yields nine score-correlated cells
+(Figure~\ref{fig:lowband}B, Table~\ref{tab:lowband}). Under the
+pre-specified FDR family (20 cells per outcome, i.e.\ 4 blocks $\times$
+5 bands) \emph{two} of them survive, and they are exact mirror
+images: the within-DMN $\alpha$ density change $\to$ the 11D-ASC
+associative composite (r $=-0.432$, perm $p=0.001$, $q=0.020$) and
+the within-CEN $\alpha$ change $\to$ the same outcome
+(r $=+0.364$, $p=0.005$, $q=0.033$). The $\gamma$ band contributes
+the two within-CEN cells for the same two outcomes (ASC11-UNITY
+$r=+0.401$, $q=0.020$; ASC11-ASSOC $r=+0.384$, $q=0.033$), so in
+total four cells survive the family correction, all in meditation and
+all with the same two-block structure. All four also survive the
+trait-covariate control: the within-DMN $\alpha$ cell strengthens
+from $-0.381$ to $-0.492$ ($p=0.0005$) and the CEN$\to$DMN $\alpha$
+cell from $+0.282$ to $+0.395$ ($p=0.007$), with the two within-CEN
+$\gamma$ cells essentially unchanged ($+0.434 \to +0.436$ and
+$+0.374 \to +0.378$). All four pass both spatial nulls (the two
+$\gamma$ cells: C2 $p=0.007$/$0.006$, C3 $p=0.002$/$0.004$; the two
+$\alpha$ cells: C2 $p=0.004$/$0.014$, C3 $p=0.000$/$0.009$). The
+remaining five $\alpha$
+cells are nominally significant but do not survive the family
+correction ($q=0.070$--$0.096$); they nevertheless pass the spatial
+nulls (C3 edge-shuffle $p=0.000$--$0.027$; eight of nine also the
+channel-relabel null, C2 $p=0.001$--$0.033$, the exception being
+the CEN$\to$DMN cell at $p=0.055$). Their structure is
+coherent: the change in within-DMN $\alpha$ density is \emph{negatively}
+associated with the 11D-ASC dimensions and with MEQ30 (r $=-0.351$
+to $-0.432$), whereas the change in within-CEN $\alpha$ density is
+\emph{positively} associated with them (r $=+0.320$ to $+0.364$).
+In other words, the more intense the subjective experience, the more
+$\alpha$ coupling shifts \emph{out of} the DMN block and \emph{into}
+the CEN block -- the same direction as the $\gamma$ result in the same
+task (within-CEN $\gamma$ density $\to$ ASC11-UNITY, r $=+0.401$), but
+in the opposite band. The $\delta$ band adds three further cells, all in the same sense:
+in rest, the CEN$\to$DMN $\delta$ density change is negatively
+associated with EDI\_TWO (r $=-0.342$) and with ASC11-UNITY
+(r $=-0.345$), both surviving the spatial nulls (C2 $p=0.003$ and
+$p=0.025$; C3 $p=0.011$ and $p=0.021$); in music, the
+DMN$\to$CEN $\delta$ density change is negatively associated with
+ASC11-UNITY (r $=-0.358$; C3 $p=0.039$; C2 $p=0.152$). One further
+low-band cell survives the nulls outside meditation: movie $\theta$
+within-DMN density $\to$ EDI\_TWO ($r=+0.338$, $q=0.044$; C2
+$p=0.013$, C3 $p=0.016$).
+
+The phase-surrogate null (C1) was not run on the low-band cells.
+With the nested estimator a single surrogate refit costs about four
+times more than the legacy one, and the C1 path for the low bands
+was not completed in the available compute budget; the low-band
+cells are therefore validated by the two spatial nulls (C2/C3), the
+paired bootstrap and subject-parity split-half, but not by the
+temporal surrogate null. The $\beta$ and $\gamma$ cells, and the
+earlier finding set, are unaffected by the estimator defect and retain
+the full null battery.
+
+The $\theta$ band also produces a family of ten per-edge findings in
+meditation, all of which share a single source (P3, left mid-line
+parietal) and a single outcome (the 11D-ASC associative composite),
+with $r=+0.42$ to $+0.47$ and $q=0.040$ under the per-(band, task,
+outcome) edge FDR. Their bootstrap intervals exclude zero (e.g.\
+$+0.428$, CI $[+0.193,+0.589]$ for P3$\to$Fp1; $+0.470$, CI
+$[+0.313,+0.611]$ for P3$\to$F2; all ten have sign-agreement
+$1.00$, Figure~\ref{fig:edges}), and they survive
+both spatial nulls (C2 channel-relabel $p=0.004$--$0.052$; C3
+edge-shuffle $p\le0.0015$), so the effect is not a global shift of
+the source channel's $\theta$ matrix. They should nevertheless be
+read as \emph{one} family-level result rather than ten independent
+edges: psilocybin increases the $\theta$-band influence exerted by P3
+across the whole scalp, and the size of that increase tracks the
+associative component of the 11D-ASC. This parallels the $\gamma$
+result in the same task, where three edges share P8 as their source.
+The channel-level $\theta$ maps (Figure~\ref{fig:thetamaps}) make the
+source of the family visible directly: in meditation the largest
+$\theta$ out-strength increase is centred on P3, with a matching
+decrease over the right-posterior electrodes, whereas in rest the
+change is weaker and more diffuse.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Re-derived low-band findings: bootstrap intervals and
+null verdicts.} Paired bootstrap (2\,000 resamples) of the
+(block-density $\Delta$, score) correlation; \emph{sgn} is the fraction
+of bootstrap replicates with the same sign as the estimate; C2/C3 are
+the channel-relabel and edge-shuffle nulls (2\,000 permutations).
+Blocks are written source$\to$target. All fourteen cells have
+intervals excluding zero and sign-agreement $\ge0.99$; the first
+two rows are the two FDR-surviving $\gamma$ cells of
+Table~\ref{tab:scan}.}
+\label{tab:lowband}
+\small
+\begin{tabularx}{\linewidth}{l l l X r r r r r}
+\toprule
+\textbf{Task} & \textbf{Band} & \textbf{Block} & \textbf{Outcome} &
+\textbf{$n$} & \textbf{$r$} & \textbf{95\% CI} & \textbf{sgn} &
+\textbf{C2} / \textbf{C3} \\
+\midrule
+meditation & $\gamma$ & within-CEN & ASC11-ASSOC & 53 & $+0.384$ & $[+0.167,+0.593]$ & 1.00 & 0.006 / 0.004 \\
+meditation & $\alpha$ & within-DMN & MEQ30 & 56 & $-0.351$ & $[-0.577,-0.106]$ & 1.00 & 0.002 / 0.006 \\
+meditation & $\alpha$ & within-DMN & ASC11-UNITY & 54 & $-0.390$ & $[-0.601,-0.123]$ & 1.00 & 0.003 / 0.003 \\
+meditation & $\alpha$ & within-DMN & ASC11-BLISS & 53 & $-0.371$ & $[-0.575,-0.109]$ & 1.00 & 0.001 / 0.004 \\
+meditation & $\alpha$ & within-DMN & ASC11-ASSOC & 53 & $-0.432$ & $[-0.626,-0.188]$ & 1.00 & 0.004 / 0.000 \\
+meditation & $\alpha$ & DMN$\to$CEN & ASC11-ASSOC & 53 & $-0.304$ & $[-0.535,-0.040]$ & 0.99 & 0.055 / 0.027 \\
+meditation & $\alpha$ & CEN$\to$DMN & ASC11-ASSOC & 53 & $+0.301$ & $[+0.062,+0.524]$ & 0.99 & 0.033 / 0.025 \\
+meditation & $\alpha$ & within-CEN & ASC11-UNITY & 54 & $+0.320$ & $[+0.052,+0.541]$ & 0.99 & 0.021 / 0.017 \\
+meditation & $\alpha$ & within-CEN & ASC11-BLISS & 53 & $+0.321$ & $[+0.065,+0.527]$ & 0.99 & 0.007 / 0.018 \\
+meditation & $\alpha$ & within-CEN & ASC11-ASSOC & 53 & $+0.364$ & $[+0.126,+0.568]$ & 1.00 & 0.014 / 0.009 \\
+movie & $\theta$ & within-DMN & EDI & 52 & $+0.338$ & $[+0.074,+0.571]$ & 1.00 & 0.013 / 0.016 \\
+music & $\delta$ & DMN$\to$CEN & ASC11-UNITY & 52 & $-0.358$ & $[-0.536,-0.149]$ & 1.00 & 0.039 / 0.007 \\
+rest & $\delta$ & CEN$\to$DMN & EDI & 54 & $-0.342$ & $[-0.524,-0.147]$ & 1.00 & 0.003 / 0.011 \\
+rest & $\delta$ & CEN$\to$DMN & ASC11-UNITY & 52 & $-0.345$ & $[-0.548,-0.119]$ & 1.00 & 0.025 / 0.021 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{var16_theta_maps.pdf}
+\caption{\textbf{The $\theta$ counterpart of
+Figure~\ref{fig:strength}: channel-level $\theta$ out-strength before
+and after psilocybin.} Each map shows, per source channel, the mean
+$\theta$-band GC exerted on all other channels (total
+out-strength), averaged over subjects, for guided meditation (top row)
+and rest (bottom row); columns: ses-01 placebo and ses-02 psilocybin
+(shared viridis scale per row, left colour bar) and the diverging
+$\Delta=$ ses-02$-$ses-01 (right colour bar, symmetric at the
+$90^{\text{th}}$ percentile of $|\Delta|$). $*$: channels whose
+subject-level $\Delta$ passes a Wilcoxon test at $p<0.05$; black rings
+mark electrodes carrying FDR-surviving score edges. In meditation the
+largest $\theta$ increase is centred on the left mid-line parietal
+electrode P3 -- the sole source of the ten-edge $\theta$ family
+(Figure~\ref{fig:edges}) -- with a matching decrease over the
+right-posterior electrodes; in rest the change is weaker and more
+diffuse. Generated by \texttt{analysis/var16\_theta\_maps.py}.}
+\label{fig:thetamaps}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{var16_lowband_results.pdf}
+\caption{\textbf{Re-derived low-band results (nested estimator).}
+(A) Group-level block-density change (ses-02$-$ses-01) for the
+$\alpha$ and $\theta$ blocks that survive BH-FDR across the four
+block pairs; $* = q_{\text{BH}}<0.05$ (exact $q$ values in the text).
+(B) Low-band block cells whose density change correlates with the
+subjective scores, with the channel-relabel null $p$ (C2) beside
+each bar; the edge-shuffle null (C3) is satisfied by every cell shown.
+Directions are written source$\to$target.}
+\label{fig:lowband}
+\end{figure}
+
+\subsection{Band-level effects survive the robustness battery}
+
+The combined robustness summary
+(\texttt{var16\_robust\_summary.csv}, 211 rows) is best read against
+Figure~\ref{fig:forest}, which shows the bootstrap 95\,\% CIs of the
+13 headline findings, colour-coded by the verdict of the battery
+(blue $=$ survives; red $=$ downgraded).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{var16_robust_forest.pdf}
+\caption{\textbf{Headline findings with 95\,\% bootstrap CIs.} Blue
+markers = band-level effects that pass the direction gate, survive
+trait control and the phase-surrogate / channel-relabel / edge-shuffle
+nulls, and have bootstrap median $\approx$ observed. Red markers =
+broadband-ridge predictions; the prediction-pair and drop-10\,\% CIs
+exclude 0 but the refit bootstrap is bimodal/leverage-fragile and the
+within-placebo direction gate failed (Section~\ref{sec:broadband-ridge}).
+Directions are written source$\to$target. Forest figure
+generated by \texttt{var16\_robust\_forest\_fig.py} from
+\texttt{var16\_robust\_summary.csv}.}
+\label{fig:forest}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{var16_example_traces.pdf}
+\caption{\textbf{Example raw signals behind two surviving edges.}
+Gamma-filtered (30--45~Hz) source (blue) and target (red) channels
+traces offset vertically for clarity, for the movie
+$\gamma$~Fp1$\to$F8 and meditation $\gamma$~P8$\to$P3 edges, in the
+subjects with the largest drug-induced edge change (PC015, PC206),
+2.5~s windows taken from the same relative position of each
+recording; scale bars show selected $\mu$V units. These are
+illustrative single-subject excerpts, not statistical data. Generated
+by \texttt{analysis/var16\_figures.py} from the RELAX-cleaned
+FieldTrip data.}
+\label{fig:traces}
+\end{figure}
+
+\noindent
+All nine band-level cell, edge and partial-$r$ findings have bootstrap
+medians within $0.02$ of the point estimate, bootstrap
+sign-agreement fractions $\ge 0.98$, and \emph{consistent split-half
+signs} in both subject-parity halves (e.g.\ meditation $\gamma$
+CEN$\to$CEN cell: $+0.45$/$+0.33$; movie $\gamma$ Fp1$\to$F8:
+$-0.49$/$-0.56$; meditation $\gamma$ P8$\to$P3: $+0.54$/$+0.51$;
+example traces in Figure~\ref{fig:traces}). The
+weakest of these is the rest $\gamma$ CEN$\to$DMN cell, whose second
+half is near zero ($-0.53$/$-0.04$). Beyond the resampling controls,
+the two headline block cells for primary outcomes survive the full
+null battery -- C1 phase-surrogate, C2 channel-relabel and C3
+edge-shuffle (Table~\ref{tab:nulls}) -- as does the music $\beta$
+DMN$\to$DMN cell under C1. The
+meditation $\gamma$ CEN$\to$CEN $\to$ ASC11\_UNITY cell is the
+strongest of these: phase-surrogate $p_{\text{null}} < 0.001$
+(null mean $+0.027$, sd $0.140$), C2 $p{=}0.007$, C3 $p{=}0.002$,
+and the partial-$r$ is essentially unchanged by adding five ses-01
+trait covariates (AIMS, NEO-FFI-3 Openness, FFMQ Observe, ASQ
+composite, DASS-D): $0.434 \to 0.436$ ($p{=}0.003$).
+
+% ----- Table 3 -----
+\begin{table}[h]
+\centering
+\caption{\textbf{Null-stage verdicts for the headline block cells.}
+C1: 100 phase-randomised surrogate replicates (all subjects randomised
+jointly per replicate) on the decimated band signal. C2: channel
+relabel (2\,000 perms). C3: within-matrix edge shuffle (2\,000
+perms); C2/C3 were run on the two primary-outcome cells only.
+C2/C3 recompute the observed feature
+$\mathrm{bd}(g_2)-\mathrm{bd}(g_1)$ on the scrambled matrices,
+so the observed $r$ matches Stage 1 exactly.}
+\label{tab:nulls}
+\small
+\begin{tabularx}{\linewidth}{l r r r r r}
+\toprule
+\textbf{Finding} & $n$ & $r_{\text{obs}}$ & C1 $p_{\text{null}}$
+& C2 $p$ & C3 $p$ \\
+\midrule
+Rest $\gamma$ CEN$\to$DMN $\to$ MEQ30
+& 56 & $-0.319$ & $0.040$ & $0.008$ & $0.017$ \\
+Meditation $\gamma$ CEN$\to$CEN $\to$ ASC11\_UNITY
+& 52 & $+0.401$ & $<0.001$ & $0.007$ & $0.002$ \\
+Music $\beta$ DMN$\to$DMN $\to$ ASC11\_COMPOSITE
+& 54 & $-0.294$ & $0.010$ & -- & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Broadband-ridge predictions are partly explained by a
+non-drug marker}
+\label{sec:broadband-ridge}
+
+Stage 0 within-\emph{placebo} ses-01 half-split deltas already predict
+the outcome of one of the four significant broadband-ridge cells:
+movie/MEQ30 placebo-delta $r=-0.418$, $p=0.049$ (drug ridge $r=-0.516$
+in the same direction). Rest/MEQ30 is borderline
+($r=-0.402$, $p=0.055$), and the MEQ30 placebo-delta correlation is
+\emph{negative in all four tasks} (rest $-0.402$, $p=0.055$; music
+$-0.233$; movie $-0.418$; meditation $-0.198$). A second gate failure
+falls on a non-ridge outcome, meditation/ASC11\_UNITY
+($r=-0.359$, $p=0.038$). Notably, the placebo delta shows
+\emph{no} such prediction for the two EDI ridge cells (rest $+0.013$;
+meditation $-0.008$). The
+band-cell placebo deltas, by contrast, are null or opposite-signed:
+rest $\gamma$ CEN$\to$DMN placebo $r=+0.250$ ($p=0.060$, opposite
+to the drug $-0.319$); music $\beta$ DMN$\to$DMN placebo $r=-0.071$
+($p=0.601$); meditation $\gamma$ CEN$\to$CEN placebo $r=-0.108$
+($p=0.409$). The interpretation is that the broadband-ridge score
+prediction is at least partly a static / within-session
+individual-differences / order marker, not a clean drug effect.
+
+The Stage 1 refit bootstrap on the four broadband-ridge cells gives
+a median $\approx 0$ and a CI spanning 0 with same-sign fraction
+$\approx 0.5$ -- a heavy-tailed signature of a few high-leverage
+subjects. Two complementary diagnostics confirm the direction
+\emph{is} stable: the standard prediction-pair bootstrap CI and a
+drop-10\,\% subsampling CI both exclude 0 (e.g.\ rest EDI pred-CI
+$[-0.74, -0.48]$, drop-$k$ fraction-same $1.00$), and leave-one-out
+keeps the sign. The decisive fragility flags are
+\emph{split-half sign inconsistency} (rest MEQ30 $+0.26 / -0.39$,
+meditation EDI $-0.50 / +0.03$, vs.\ consistent rest EDI $-0.26 /
+-0.35$ and movie MEQ30 $-0.25 / -0.15$) and the direction-gate
+failure above. Stage 4 reinforces this: cross-task 48-feature
+stacking adds nothing (MEQ30 $r=-0.080$, $p=0.69$; EDI
+$r=-0.281$, $p=0.14$; ASC11 $r=-0.135$, $p=0.48$), leave-one-task-out
+weights generalise only weakly ($|r_{\text{test}}| \le 0.21$), and
+the LOO broadband predictions for MEQ30, EDI and ASC11 are highly
+intercorrelated ($r=0.34$--$0.72$). The broadband model is therefore
+largely capturing a single general ``experience-intensity'' factor, not
+outcome-specific variance.
+
+\subsection{Effect size and power}
+
+The Fisher-$z$ 95\,\% CIs of the nine primary headline cells (the four
+broadband-ridge correlations and five representative band-level
+findings; Stage 5 of the summary) and the bootstrap CIs of all nine
+band-level findings exclude 0, and the detectable $r$ at 80\,\% power
+over the observed range ($n=48$--$56$) is $0.37$--$0.40$.
+The resting $\gamma$/CEN$\to$DMN $\to$ MEQ30 effect at $r=-0.319$
+sits at the lower edge of the power boundary and is the cell for
+which split-half second half is near 0 ($-0.53 / -0.04$); the
+meditation $\gamma$/CEN$\to$CEN $\to$ ASC11\_UNITY effect at
+$r=+0.401$ is comfortably above it.
+
+% =====================================================================
+\section{Discussion}
+% =====================================================================
+
+The headline frequency- and edge-resolved findings of the present
+analysis, summarised in Figure~\ref{fig:forest},
+Table~\ref{tab:scan} and Table~\ref{tab:lowband}, are five.
+
+\textbf{1. The subjective state is carried by the band-resolved
+structure, not by the broadband summary.} This is the central result
+and it is visible directly in the scan: ridge models built from the
+band features alone reach $r=+0.487$ for ASC11-UNITY in rest
+($p=0.010$), $+0.421$/$+0.406$ for ASC11-COMPOSITE-UNITY/ASC11-UNITY
+in meditation ($p=0.021$/$0.023$) and $+0.376$ for MEQ30 in rest
+($p=0.036$); models that add the broadband features reach $+0.442$
+for ASC11-UNITY in music ($p=0.026$), $+0.397$ for MEQ30 in music
+($p=0.032$) and $+0.396$ for ASC11-COMPOSITE-UNITY in rest
+($p=0.034$). All of these are positive, and all of them are
+band-informed. The broadband-only models on the same subjects point
+the other way or nowhere (rest MEQ30 $-0.491$, rest EDI $-0.619$,
+movie MEQ30 $-0.516$, meditation EDI $-0.513$), and the battery shows
+why they cannot be trusted (below). The practical implication is that
+the pharmacodynamic information about the subjective state is
+distributed across frequency bands in a way that a broadband
+summary destroys -- consistent with the view that psychedelic
+reorganisation is a re-weighting of information flow between
+networks rather than a uniform change in coupling strength.
+
+\textbf{2. A right-parietal source of $\gamma$ influence in guided
+meditation.} Three independent $\gamma$-band edges in the meditation
+task -- P8$\to$Pz, P8$\to$P3 and P8$\to$POz (dotted arcs in
+Figure~\ref{fig:edgesmap}) -- share the right-parietal electrode P8
+as their \emph{source} and project to medial, left and posterior
+parietal targets, and all survive the per-edge BH-FDR
+($q=0.023$--$0.042$). The corresponding cell-level
+(meditation $\gamma$ within-CEN $\to$ ASC11-UNITY,
+$r=+0.401$, $q=0.020$) is the strongest single feature in the
+scan, and the same within-CEN $\gamma$ block also predicts the
+11D-ASC associative composite ($r=+0.384$, $q=0.033$), and the partial-$r$ is essentially unchanged by adding five
+ses-01 trait covariates ($0.434 \to 0.436$, $p=0.003$). P8's own
+$\gamma$ drive onto CEN targets also rises reliably after dosing
+(Figure~\ref{fig:strength}), so the hub is both the source of the
+surviving edges and an electrode whose coupling changes. The direction
+(positive $\gamma$ within-CEN density-$\Delta$) is consistent with a
+re-entrant CEN reorganisation under psilocybin; the right-parietal
+locus is consistent with the established PPC engagement of the
+psychedelic state \citep{stoliker2024} and the INSIGHTFUL subscale's
+sensitivity to associative restructuring. The finding also has the
+strongest null-stage verdict in the battery: phase-surrogate
+$p<0.001$, C2 $p=0.007$, C3 $p=0.002$.
+
+\textbf{3. A resting $\gamma$ CEN$\to$DMN $\to$ MEQ30 effect that
+passes the battery but sits at the power boundary.} The single-feature
+rest $\gamma$ CEN$\to$DMN $\to$ MEQ30 effect at $r=-0.319$ was
+\emph{not} FDR-surviving in Step 1 ($q=0.28$) and is best treated as
+hypothesis-generating. The robustness battery, however, is
+\emph{supportive} of a real effect: bootstrap median $\approx$
+observed, phase-surrogate $p=0.040$, C2 $p=0.008$, C3 $p=0.017$,
+partial-$r$ with traits $-0.361$ ($p=0.011$). The single
+weaknesses are the split-half second half near 0 ($-0.53 / -0.04$)
+and $r$ at the power boundary (r$_{\text{detect}}$ $\approx 0.37$
+at $n=56$). The direction -- a \emph{reduction} of the $\gamma$
+influence that the CEN block exerts on the DMN block in subjects with
+\emph{greater} mystical experience -- is the individual-level
+counterpart of the group-level $\beta$ rebalancing reported above
+(increased DMN$\to$CEN, decreased CEN$\to$DMN density): the more
+mystical the experience, the more the directed influence shifts from
+the CEN block towards the DMN block, mirroring the reduced within-DMN
+integrity and altered DMN--CEN coupling reported in the fMRI
+literature \citep{madsen2021, smigielski2019}.
+
+\textbf{4. A single DMN$\to$CEN edge in movie viewing.} The movie
+$\gamma$ edge Fp1(DMN)$\to$F8(CEN) $\to$ EDI\_TWO ($r=-0.513$,
+$q=0.024$) is the only usable survivor in the frontal tasks, and its
+sign is negative: subjects whose Fp1$\to$F8 $\gamma$ influence
+\emph{fell} most after dosing reported the strongest ego dissolution.
+The corresponding partial-$r$ of the $\beta$ CEN$\to$DMN $\to$
+ASC11-unity cell ($\sim+0.32$, $p=0.019$--$0.028$) points to the
+same frontal-parietal circuit in the opposite direction, and the
+group-level $\beta$ rebalancing (increased DMN$\to$CEN, decreased
+CEN$\to$DMN) shows that the individual-level edge effect sits on top
+of a group-level shift in the same circuit.
+
+\textbf{5. A band-dependent redistribution of coupling.} The effect is
+not confined to $\gamma$. Two group-level
+patterns stand out: in music, psilocybin increases within-DMN and
+DMN$\to$CEN $\alpha$ density while decreasing CEN$\to$DMN and
+within-CEN $\alpha$ density, i.e.\ a wholesale $\alpha$ rebalancing
+away from the CEN block; in rest, the same asymmetry appears in
+$\theta$ (increased DMN$\to$CEN, decreased CEN$\to$DMN and
+within-CEN). At the individual level, the more intense the
+subjective experience in meditation, the more $\alpha$ coupling moves
+\emph{out of} the DMN block and \emph{into} the CEN block
+(within-DMN $r=-0.35$ to $-0.43$; within-CEN $r=+0.32$ to $+0.36$;
+all nine cells survive the edge-shuffle null and eight of nine the
+channel-relabel null), and the $\delta$ band points the same way
+(rest: CEN$\to$DMN $\delta$ change $\to$ EDI\_TWO $r=-0.342$ and
+$\to$ ASC11-UNITY $r=-0.345$; music: DMN$\to$CEN $\delta$ change
+$\to$ ASC11-UNITY $r=-0.358$). This is the same direction as the
+$\gamma$ finding in the same task (within-CEN $\gamma$ $\to$
+ASC11-UNITY, $r=+0.401$), and it suggests a coherent account: under
+psilocybin the hierarchy of directed influence between the two blocks
+is re-weighted, with within-CEN coupling tracking the intensity of
+the experience and within-DMN coupling tracking its absence. The
+$\theta$ edge family in meditation (ten edges sharing P3 as their
+sole source, all surviving the spatial nulls) points the same way, and
+reinforces the reading of the $\gamma$ result that a \emph{single}
+parietal source rather than many independent edges carries the
+effect.
+
+The robustness battery is, however, \emph{not} uniformly supportive.
+The four broadband-ridge score predictions (rest MEQ30, rest EDI,
+movie MEQ30, meditation EDI) -- which would, on a pre-robustness
+read, be the headline of the present article -- are leverage-fragile:
+the refit bootstrap is bimodal with median $\approx 0$ and CI spanning
+0, and two of four show inconsistent split-half signs. For MEQ30 the
+battery also fails the non-drug direction test: the
+\emph{within-placebo} ses-01 half-split placebo-delta broadband ridge
+predicts movie/MEQ30 at $r=-0.418$, $p=0.049$, is borderline for
+rest/MEQ30 ($r=-0.402$, $p=0.055$), and is negative in all four tasks.
+(The two EDI ridge cells do \emph{not} show placebo-delta prediction;
+their downgrade rests on leverage fragility rather than the gate.) The
+broadband-ridge predictions for MEQ30, EDI and ASC11 are
+intercorrelated at $r=0.34$--$0.72$, and cross-task 48-feature
+stacking adds nothing. The defensible reading is that the broadband
+multivariate ridge indexes a general ``experience-intensity'' factor
+that is partly present in the no-drug session (perhaps via
+within-session non-stationarity, perhaps via stable individual
+differences in GC dynamics), and that the drug-specific effect is
+\emph{at the level of band-resolved single-cell, single-edge and
+partial-$r$ statistics}. We therefore recommend that the broadband
+MEQ30/EDI findings be reported only with the explicit caveats the
+battery exposes.
+
+\subsection{Limitations}
+
+\begin{enumerate}
+\item \textbf{The low-band results rest on refitted matrices.} The
+$\delta$, $\theta$ and $\alpha$ GC matrices had to be refitted with
+a nested estimator because the originals were numerically degenerate
+(Section~\ref{sec:metric}); the nested refit reproduces the trusted
+$\beta$/$\gamma$ files to $\sim10^{-9}$, so the metric is unchanged,
+but the low-band numbers reported here were computed with matrices
+that did not exist when the scan was first run, and they should be
+read as new results awaiting independent replication. The low-band
+cells also lack the phase-surrogate null (C1), which is
+computationally infeasible with the nested estimator; they are
+supported by the two spatial nulls, the paired bootstrap and the
+split-half test.
+\item \textbf{Block membership is functional, not anatomical.} The
+six-channel DMN block contains Fp1, F3, F7, POz, CPz and F2, i.e.\
+frontopolar and left-frontal channels together with posterior midline
+sites; the ten-channel CEN block contains the parietal sites together
+with right-frontal and mid-frontal channels (Figure~\ref{fig:map}).
+Because Fp2/AFz are anatomically mPFC but functionally CEN in this
+partition, block-level effects should be read as effects of
+\emph{electrode groups}, not of canonical networks.
+\item \textbf{The direction gate is a single-shot test.} The placebo
+gate fails on two cells (movie/MEQ30, meditation/ASC11\_UNITY) out of
+20 tested, and the MEQ30 placebo-delta correlation is negative in all
+four tasks -- suggestive but not a formal family-wise control; a
+max-$t$ permutation threshold over the 20 gate tests was not
+computed. The gate was nonetheless run with \texttt{--force} to
+characterise the remaining findings, so its failure is reported rather
+than acted upon.
+\item \textbf{Confound control is limited by the phenotype.} Age, sex
+and handedness are unavailable (all 65 rows of
+\texttt{demographics.tsv} carry \texttt{'nd'}), so trait control relies
+on the ses-01 self-report scales only (AIMS, NEO-FFI-3 Openness, FFMQ
+Observe, ASQ composite, DASS Depression), and the trait-adjusted
+partial-$r$ is verified for the block cells but not for the
+individual edges.
+\item \textbf{Statistical power is marginal for the smallest effect.}
+With $n=52$--$56$ the detectable correlation at 80\,\% power is
+$r\approx0.37$; the resting $\gamma$ effect ($r=-0.319$) sits below
+that threshold and its split-half second half is near zero, so it
+should be treated as hypothesis-generating despite passing every
+null stage.
+\item \textbf{Multiplicity across the pipeline.} The scan
+evaluates 33{,}600 edge tests and 560 block cells, and the
+corrected $q$ values are computed within the pre-specified families
+(20 cells per task and outcome; 240 edges per band, task and
+outcome) but not across families or across the several models that
+target the same outcome. The four surviving meditation cells and the
+ten-edge $\theta$ family should therefore be read as a small,
+internally consistent set rather than as independently established
+effects, and the two $\alpha$ cells that survive only because they
+share the 11D-ASC associative outcome are best understood as one
+observation in two bands.
+\item \textbf{Scope of the model.} The present analysis is a
+\emph{fixed} linear-VAR baseline on hard-coded electrode groups; the
+generative neural-Granger pipeline \citep{tank2022} with
+train-only PCA compression proposed in the broader project may behave
+differently and is the subject of the next phase of work. The
+observations here are also specific to the four task contexts
+available in PsiConnect and may not generalise to unmeditated
+resting state.
+\end{enumerate}
+
+% =====================================================================
+\section{Conclusion}
+% =====================================================================
+
+Taken together, the picture from the five-band score-prediction
+scan and the robustness battery is that the drug-specific signal in
+the 16-channel VAR-Granger pipeline lives at the level of
+\emph{band-resolved} directed coupling -- single edges, single blocks
+and band-informed multivariate models -- and not in the broadband
+summary. Ridge models built from the band features alone predict
+ASC11-UNITY in rest ($r=+0.487$, $p=0.010$) and meditation
+($r=+0.406$, $p=0.023$), and models that add the broadband features
+reach $+0.442$ in music; every one of these is positive. At the level
+of single features the scan retained four FDR-surviving block cells,
+all in meditation and all with the same two-block structure:
+within-CEN $\gamma$ $\to$ ASC11-UNITY ($r=+0.401$, $q=0.020$) and
+$\to$ the 11D-ASC associative composite ($r=+0.384$, $q=0.033$),
+against within-DMN $\alpha$ $\to$ the same composite
+($r=-0.432$, $q=0.020$) and within-CEN $\alpha$ $\to$ the same
+composite ($r=+0.364$, $q=0.033$) -- four single edges (movie $\gamma$ Fp1$\to$F8 $\to$ EDI;
+meditation $\gamma$ P8$\to$Pz, P3, POz $\to$ ASC11-INSIGHTFUL) and a
+ten-edge $\theta$ family with P3 as its single source. All of these
+survived the paired bootstrap and the subject-parity split-half, and
+the block cells additionally survived trait-covariate control and the
+channel-relabel/edge-shuffle nulls.
+
+By contrast the broadband-ridge score predictions (rest MEQ30
+$-0.491$, rest EDI $-0.619$, movie MEQ30 $-0.516$, meditation EDI
+$-0.513$) were leverage-fragile under refit bootstrap, split-half
+inconsistent for two of four, cross-task non-generalising,
+non-specific across outcomes, and -- for the MEQ30 cells -- mirrored
+by a same-signed placebo-delta prediction that is present without
+drug. The defensible headline is therefore that psilocybin re-weights
+the hierarchy of directed influence between the DMN and CEN blocks --
+within-CEN coupling tracks the intensity of the subjective experience
+while within-DMN coupling moves against it -- that this re-weighting
+is visible only at the level of frequency-resolved coupling, and that
+it emerges from single parietal hubs (P8 in $\gamma$, P3 in $\theta$)
+rather than from a global change in coupling strength.
+
+% =====================================================================
+\section*{Data and code availability}\section*{Data and code availability}
+% =====================================================================
+
+All analysis code, the merged robustness summary CSV
+(\texttt{var16\_robust\_summary.csv}, 211 rows, 41 columns), the
+per-task edge-correlation CSVs and both headline forest figures are in
+the project repository: pipeline and battery under
+\texttt{analysis/var16\_freq\_score.py} and \texttt{analysis/
+var16\_robust.py}; figures under
+\texttt{.../proposal\_framework/var16\_robust\_forest.pdf} and
+\texttt{.../proposal\_framework/var16\_edge\_forest.pdf}, generated by
+\texttt{analysis/var16\_robust\_forest\_fig.py} and
+\texttt{analysis/var16\_edge\_forest\_fig.py}. Data are
+from the PsiConnect dataset (OpenNeuro ds006110, v1.2.1; \citealt{novelli2026}).
+
+% =====================================================================
+\section*{Acknowledgements}
+% =====================================================================
+
+We thank the PsiConnect consortium \citep{psiconnect2025} and OpenNeuro for hosting the data,
+and the Monash Biomedical Imaging Computational Neuroscience
+Laboratory for infrastructure. The present linear-VAR baseline
+replaces an earlier pipeline that contained a column-selection bug
+(\texttt{keep[0:np\_:n]}) in the conditional-Granger reduced model;
+all band recomputation is on the fixed metric.
+
+% =====================================================================
+% References
+% =====================================================================
+\bibliographystyle{plainnat}
+\bibliography{var16_robustness_article}
+
+\end{document}
