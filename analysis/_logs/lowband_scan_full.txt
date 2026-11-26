@@ -1,0 +1,42 @@
+  rest        delta  n= 56  blocks q<0.05: 0/4  cells q<0.05: 2  edges q<0.05: 0
+      cell  CEN->DMN  EDI_TWO                            r=-0.342 q=0.044
+      cell  CEN->DMN  ASC11_UNITY                        r=-0.345 q=0.044
+  rest        theta  n= 56  blocks q<0.05: 3/4  cells q<0.05: 0  edges q<0.05: 0
+      block DMN->CEN  dDelta=+0.0574 p=0.0110 q=0.039
+      block CEN->DMN  dDelta=-0.0301 p=0.0375 q=0.050
+      block CEN->CEN  dDelta=-0.0288 p=0.0196 q=0.039
+  rest        alpha  n= 56  blocks q<0.05: 0/4  cells q<0.05: 0  edges q<0.05: 0
+  music       delta  n= 56  blocks q<0.05: 0/4  cells q<0.05: 1  edges q<0.05: 0
+      cell  DMN->CEN  ASC11_UNITY                        r=-0.358 q=0.020
+  music       theta  n= 56  blocks q<0.05: 0/4  cells q<0.05: 0  edges q<0.05: 0
+  music       alpha  n= 56  blocks q<0.05: 4/4  cells q<0.05: 0  edges q<0.05: 0
+      block DMN->DMN  dDelta=+0.0387 p=0.0014 q=0.003
+      block DMN->CEN  dDelta=+0.0440 p=0.0013 q=0.003
+      block CEN->DMN  dDelta=-0.0259 p=0.0089 q=0.009
+      block CEN->CEN  dDelta=-0.0248 p=0.0031 q=0.004
+  movie       delta  n= 54  blocks q<0.05: 0/4  cells q<0.05: 0  edges q<0.05: 0
+  movie       theta  n= 54  blocks q<0.05: 0/4  cells q<0.05: 1  edges q<0.05: 0
+      cell  DMN->DMN  EDI_TWO                            r=+0.338 q=0.044
+  movie       alpha  n= 54  blocks q<0.05: 0/4  cells q<0.05: 0  edges q<0.05: 0
+  meditation  delta  n= 56  blocks q<0.05: 0/4  cells q<0.05: 0  edges q<0.05: 0
+  meditation  theta  n= 56  blocks q<0.05: 0/4  cells q<0.05: 0  edges q<0.05: 10
+      edge    P3->Fp1  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=+0.428 q=0.040
+      edge    P3->F3   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=+0.426 q=0.040
+      edge    P3->Pz   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=+0.445 q=0.040
+      edge    P3->P8   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=+0.433 q=0.040
+      edge    P3->F4   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=+0.455 q=0.040
+      edge    P3->F8   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=+0.419 q=0.043
+      edge    P3->F1   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=+0.429 q=0.040
+      edge    P3->POz  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=+0.425 q=0.040
+      edge    P3->CPz  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=+0.470 q=0.040
+      edge    P3->F2   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=+0.470 q=0.040
+  meditation  alpha  n= 56  blocks q<0.05: 0/4  cells q<0.05: 9  edges q<0.05: 0
+      cell  DMN->DMN  MEQ30_MEAN                         r=-0.351 q=0.048
+      cell  DMN->DMN  ASC11_COMPOSITE_BLISSFUL_UNITY     r=-0.390 q=0.016
+      cell  DMN->DMN  ASC11_BLISSFUL                     r=-0.371 q=0.016
+      cell  DMN->DMN  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=-0.432 q=0.012
+      cell  DMN->CEN  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=-0.304 q=0.030
+      cell  CEN->DMN  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=+0.301 q=0.028
+      cell  CEN->CEN  ASC11_COMPOSITE_BLISSFUL_UNITY     r=+0.320 q=0.032
+      cell  CEN->CEN  ASC11_BLISSFUL                     r=+0.321 q=0.040
+      cell  CEN->CEN  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r=+0.364 q=0.022

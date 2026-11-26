@@ -1,0 +1,31 @@
+
+===== STAGE 0 (A3): within-ses-01 half-split DIRECTION GATE =====
+Placebo delta = GC(half2) - GC(half1) of the NO-DRUG ses-01 recording.
+Must NOT predict ses-02 scores; if it does the 'drug delta' is partly an
+individual-differences marker, not a drug effect.
+
+  placebo broadband ridge | rest       MEQ30_MEAN                       n=60 r=-0.402 perm_p=0.0545
+  placebo broadband ridge | rest       EDI_TWO                          n=58 r=+0.013 perm_p=0.9500
+  placebo broadband ridge | rest       ASC11_COMPOSITE_BLISSFUL_UNITY   n=58 r=+0.130 perm_p=0.5095
+  placebo broadband ridge | rest       ASC11_UNITY                      n=56 r=+0.109 perm_p=0.5885
+  placebo band-cell       | rest       gamma/DMN->CEN MEQ30_MEAN                       n=60 r=+0.250 perm_p=0.0595
+  placebo broadband ridge | music      MEQ30_MEAN                       n=60 r=-0.233 perm_p=0.2150
+  placebo broadband ridge | music      EDI_TWO                          n=58 r=+0.014 perm_p=0.9355
+  placebo broadband ridge | music      ASC11_COMPOSITE_BLISSFUL_UNITY   n=58 r=-0.031 perm_p=0.8760
+  placebo broadband ridge | music      ASC11_UNITY                      n=56 r=+0.117 perm_p=0.5445
+  placebo band-cell       | music      beta/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY   n=58 r=-0.071 perm_p=0.6010
+  placebo broadband ridge | movie      MEQ30_MEAN                       n=58 r=-0.418 perm_p=0.0485  <-- GATE FAIL
+  placebo broadband ridge | movie      EDI_TWO                          n=56 r=-0.129 perm_p=0.5495
+  placebo broadband ridge | movie      ASC11_COMPOSITE_BLISSFUL_UNITY   n=56 r=-0.115 perm_p=0.5750
+  placebo broadband ridge | movie      ASC11_UNITY                      n=54 r=-0.178 perm_p=0.4135
+  placebo broadband ridge | meditation MEQ30_MEAN                       n=60 r=-0.198 perm_p=0.2535
+  placebo broadband ridge | meditation EDI_TWO                          n=58 r=-0.008 perm_p=0.9630
+  placebo broadband ridge | meditation ASC11_COMPOSITE_BLISSFUL_UNITY   n=58 r=-0.204 perm_p=0.2685
+  placebo broadband ridge | meditation ASC11_UNITY                      n=56 r=-0.359 perm_p=0.0380  <-- GATE FAIL
+  placebo band-cell       | meditation gamma/CEN->CEN ASC11_UNITY                      n=56 r=-0.108 perm_p=0.4090
+
+!!! DIRECTION GATE FAILED !!!
+    ('movie', 'MEQ30_MEAN', -0.4176493049342109, 0.0485)
+    ('meditation', 'ASC11_UNITY', -0.35865491531322274, 0.038)
+Halting before expensive stages. Re-interpretation required.
+

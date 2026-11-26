@@ -1,0 +1,29 @@
+[10:55:51] phase 1: waiting for the delta band to start (theta+alpha complete)...
+[12:13:51] theta+alpha complete -> running re-analysis (phase 1)
+=== 12:13:51 [theta_alpha] merge bands ===
+  meditation  trusted high bands: 242   nested low bands: 242
+  movie       trusted high bands: 238   nested low bands: 238
+  music       trusted high bands: 242   nested low bands: 242
+  rest        trusted high bands: 242   nested low bands: 242
+merged 1928 files into /home/caspa/Documents/Documents/A_Casper/Brein/A_Monash/EEG_modelling/data/plots_by_area/proposal_framework/var16_freq_merged
+=== 12:13:51 [theta_alpha] band analysis (per-band density tests) ===
+=== 12:13:56 [theta_alpha] directional asymmetry ===
+=== 12:14:01 [theta_alpha] score scan (steps 0-6) ===
+=== 12:14:33 [theta_alpha] robustness battery ===
+=== 12:18:54 [theta_alpha] low-band comparison table ===
+=== 12:19:00 [theta_alpha] RE-ANALYSIS DONE ===
+[12:19:00] phase 1 done; waiting for the full recompute...
+[17:58:08] full recompute done -> running re-analysis (phase 2, all five bands)
+=== 17:58:08 [full] merge bands ===
+  meditation  trusted high bands: 242   nested low bands: 363
+  movie       trusted high bands: 238   nested low bands: 357
+  music       trusted high bands: 242   nested low bands: 363
+  rest        trusted high bands: 242   nested low bands: 363
+merged 2410 files into /home/caspa/Documents/Documents/A_Casper/Brein/A_Monash/EEG_modelling/data/plots_by_area/proposal_framework/var16_freq_merged
+=== 17:58:08 [full] band analysis (per-band density tests) ===
+=== 17:58:14 [full] directional asymmetry ===
+=== 17:58:17 [full] score scan (steps 0-6) ===
+=== 18:18:16 [full] robustness battery ===
+=== 18:21:27 [full] low-band comparison table ===
+=== 18:21:31 [full] RE-ANALYSIS DONE ===
+./var16_lowband_chain.sh: line 19: unexpected EOF while looking for matching `"'

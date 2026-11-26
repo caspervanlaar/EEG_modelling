@@ -1,0 +1,67 @@
+
+===== STAGE 1 (A1+A2): paired bootstrap + subject-parity split-half =====
+  ridge  rest       MEQ30_MEAN                       n=56 r0=-0.491 refit_med=-0.014 refit_CI=[-0.455,+0.410] same_sgn=0.52
+         pred_CI=[-0.631,-0.310] dropk_CI=[-0.649,-0.129] dropk_frac_same=0.99 split=+0.26/-0.39 LOO=[-0.588,-0.184]
+  ridge  rest       EDI_TWO                          n=54 r0=-0.619 refit_med=-0.033 refit_CI=[-0.496,+0.363] same_sgn=0.56
+         pred_CI=[-0.740,-0.472] dropk_CI=[-0.751,-0.261] dropk_frac_same=1.00 split=-0.26/-0.35 LOO=[-0.747,-0.365]
+  ridge  movie      MEQ30_MEAN                       n=54 r0=-0.516 refit_med=-0.017 refit_CI=[-0.422,+0.347] same_sgn=0.53
+         pred_CI=[-0.661,-0.343] dropk_CI=[-0.643,-0.205] dropk_frac_same=1.00 split=-0.25/-0.15 LOO=[-0.591,-0.309]
+  ridge  meditation EDI_TWO                          n=54 r0=-0.513 refit_med=-0.013 refit_CI=[-0.482,+0.397] same_sgn=0.52
+         pred_CI=[-0.671,-0.330] dropk_CI=[-0.691,-0.201] dropk_frac_same=1.00 split=-0.50/+0.03 LOO=[-0.632,-0.307]
+  cell   meditation gamma/CEN->CEN ASC11_UNITY              n=52 r0=+0.401 boot_med=+0.410 CI=[+0.204,+0.597] same_sgn=1.00 split=+0.45/+0.33
+  cell   rest       gamma/DMN->CEN MEQ30_MEAN               n=56 r0=-0.319 boot_med=-0.320 CI=[-0.582,-0.003] same_sgn=0.98 split=-0.53/-0.04
+  edge   movie      gamma/F8->FP1 EDI_TWO                  n=52 r0=-0.513 boot_med=-0.523 CI=[-0.652,-0.357] same_sgn=1.00
+  edge   movie      theta/F3->FP2 ASC11_INSIGHTFUL         n=48 r0=-0.073 boot_med=-0.073 CI=[-0.367,+0.257] same_sgn=0.67
+  edge   meditation gamma/PZ->P8 ASC11_INSIGHTFUL         n=50 r0=+0.504 boot_med=+0.505 CI=[+0.265,+0.688] same_sgn=1.00
+  edge   meditation gamma/P3->P8 ASC11_INSIGHTFUL         n=50 r0=+0.512 boot_med=+0.513 CI=[+0.231,+0.703] same_sgn=1.00
+  edge   meditation gamma/POZ->P8 ASC11_INSIGHTFUL         n=50 r0=+0.473 boot_med=+0.474 CI=[+0.214,+0.639] same_sgn=1.00
+  edge*  meditation theta/P3->FP1 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.428 boot_med=+0.433 CI=[+0.193,+0.589] same_sgn=1.00
+  edge*  meditation theta/P3->F3 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.426 boot_med=+0.427 CI=[+0.209,+0.592] same_sgn=1.00
+  edge*  meditation theta/P3->PZ ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.445 boot_med=+0.449 CI=[+0.246,+0.604] same_sgn=1.00
+  edge*  meditation theta/P3->P8 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.433 boot_med=+0.438 CI=[+0.263,+0.571] same_sgn=1.00
+  edge*  meditation theta/P3->F4 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.455 boot_med=+0.465 CI=[+0.298,+0.596] same_sgn=1.00
+  edge*  meditation theta/P3->F8 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.419 boot_med=+0.424 CI=[+0.197,+0.573] same_sgn=1.00
+  edge*  meditation theta/P3->F1 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.429 boot_med=+0.438 CI=[+0.249,+0.585] same_sgn=1.00
+  edge*  meditation theta/P3->POZ ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.425 boot_med=+0.427 CI=[+0.189,+0.586] same_sgn=1.00
+  edge*  meditation theta/P3->CPZ ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.470 boot_med=+0.480 CI=[+0.304,+0.612] same_sgn=1.00
+  edge*  meditation theta/P3->F2 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.470 boot_med=+0.481 CI=[+0.313,+0.611] same_sgn=1.00
+  partial music    beta/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=54 pr0=-0.337 boot_med=-0.343 CI=[-0.538,-0.123] same_sgn=1.00 split=-0.12/-0.48
+  partial movie    beta/DMN->CEN ASC11_UNITY              n=50 pr0=+0.319 boot_med=+0.333 CI=[+0.062,+0.558] same_sgn=0.99 split=+0.33/+0.33
+  partial meditation gamma/CEN->CEN ASC11_UNITY              n=52 pr0=+0.422 boot_med=+0.419 CI=[+0.224,+0.609] same_sgn=1.00 split=+0.42/+0.45
+
+===== STAGE 3 (C1+C2+C3): surrogate & shuffle nulls =====
+  -- C1: phase-randomized surrogate null (100/subject/session) --
+     surrogate = phase-randomize the DECIMATED band signal then refit GC
+     (equivalent resolution to the analysed signal; ~6x faster than raw).
+      [rest/gamma/DMN->CEN] surrogate 20/100 (196s)
+      [rest/gamma/DMN->CEN] surrogate 40/100 (334s)
+      [rest/gamma/DMN->CEN] surrogate 60/100 (470s)
+      [rest/gamma/DMN->CEN] surrogate 80/100 (614s)
+      [rest/gamma/DMN->CEN] surrogate 100/100 (762s)
+  C1 rest     gamma/DMN->CEN MEQ30_MEAN                   n=56 r_obs=-0.319 surrogate r_mean=-0.082 (sd=0.130) p_null=0.040 [762s]
+      [meditation/gamma/CEN->CEN] surrogate 20/100 (212s)
+      [meditation/gamma/CEN->CEN] surrogate 40/100 (361s)
+      [meditation/gamma/CEN->CEN] surrogate 60/100 (496s)
+      [meditation/gamma/CEN->CEN] surrogate 80/100 (645s)
+      [meditation/gamma/CEN->CEN] surrogate 100/100 (780s)
+  C1 meditation gamma/CEN->CEN ASC11_UNITY                  n=52 r_obs=+0.401 surrogate r_mean=+0.027 (sd=0.140) p_null=0.000 [780s]
+      [music/beta/DMN->DMN] surrogate 20/100 (314s)
+      [music/beta/DMN->DMN] surrogate 40/100 (558s)
+      [music/beta/DMN->DMN] surrogate 60/100 (806s)
+      [music/beta/DMN->DMN] surrogate 80/100 (1038s)
+      [music/beta/DMN->DMN] surrogate 100/100 (1278s)
+  C1 music    beta/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=54 r_obs=-0.294 surrogate r_mean=-0.024 (sd=0.128) p_null=0.010 [1278s]
+/home/caspa/Projects/EEG_modelling/analysis/var_granger.py:132: RuntimeWarning: divide by zero encountered in log
+  GC[:, j] = np.log(RSS_red / RSS_full)
+/home/caspa/Projects/EEG_modelling/analysis/var_granger.py:133: RuntimeWarning: overflow encountered in divide
+  F[:, j] = ((RSS_red - RSS_full) / p) / (RSS_full / dfr)
+      [meditation/alpha/DMN->DMN] surrogate 20/100 (591s)
+      [meditation/alpha/DMN->DMN] surrogate 40/100 (1113s)
+      [meditation/alpha/DMN->DMN] surrogate 60/100 (1687s)
+      [meditation/alpha/DMN->DMN] surrogate 80/100 (2225s)
+      [meditation/alpha/DMN->DMN] surrogate 100/100 (2731s)
+  C1 meditation alpha/DMN->DMN MEQ30_MEAN                   n=56 r_obs=-0.300 surrogate r_mean=+0.009 (sd=0.118) p_null=0.020 [2731s]
+/home/caspa/Projects/EEG_modelling/analysis/var_granger.py:132: RuntimeWarning: divide by zero encountered in log
+  GC[:, j] = np.log(RSS_red / RSS_full)
+/home/caspa/Projects/EEG_modelling/analysis/var_granger.py:133: RuntimeWarning: overflow encountered in divide
+  F[:, j] = ((RSS_red - RSS_full) / p) / (RSS_full / dfr)

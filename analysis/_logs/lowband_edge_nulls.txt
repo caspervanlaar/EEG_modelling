@@ -1,0 +1,11 @@
+C2/C3 nulls for 10 re-derived low-band edges
+  meditation  theta   P3->Fp1  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r=+0.428  C2 relabel p=0.0350  C3 edge-shuffle p=0.0000
+  meditation  theta   P3->F3   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r=+0.426  C2 relabel p=0.0365  C3 edge-shuffle p=0.0015
+  meditation  theta   P3->Pz   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r=+0.445  C2 relabel p=0.0140  C3 edge-shuffle p=0.0000
+  meditation  theta   P3->P8   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r=+0.433  C2 relabel p=0.0185  C3 edge-shuffle p=0.0010
+  meditation  theta   P3->F4   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r=+0.455  C2 relabel p=0.0140  C3 edge-shuffle p=0.0000
+  meditation  theta   P3->F8   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r=+0.419  C2 relabel p=0.0515  C3 edge-shuffle p=0.0000
+  meditation  theta   P3->F1   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r=+0.429  C2 relabel p=0.0220  C3 edge-shuffle p=0.0000
+  meditation  theta   P3->POz  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r=+0.425  C2 relabel p=0.0370  C3 edge-shuffle p=0.0005
+  meditation  theta   P3->CPz  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r=+0.470  C2 relabel p=0.0035  C3 edge-shuffle p=0.0000
+  meditation  theta   P3->F2   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r=+0.470  C2 relabel p=0.0075  C3 edge-shuffle p=0.0000

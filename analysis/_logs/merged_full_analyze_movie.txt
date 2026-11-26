@@ -1,0 +1,24 @@
+=== DMN->CEN density change ses02-ses01, per band (movie) ===
+  delta  mean_dDG=+0.0093 med=+0.0000 frac<0=0.43 wilcox_p=0.5459 q_bh=0.5983
+  theta  mean_dDG=-0.0157 med=-0.0250 frac<0=0.57 wilcox_p=0.1401 q_bh=0.5065
+  alpha  mean_dDG=-0.0148 med=+0.0000 frac<0=0.46 wilcox_p=0.3039 q_bh=0.5065
+  beta   mean_dDG=-0.0108 med=-0.0167 frac<0=0.56 wilcox_p=0.2763 q_bh=0.5065
+  gamma  mean_dDG=+0.0052 med=+0.0167 frac<0=0.41 wilcox_p=0.5983 q_bh=0.5983
+
+=== single-feature prediction (DMN->CEN delta) per band per outcome ===
+  delta  MEQ30_MEAN                       n=54 r=+0.043 perm_p=0.7500
+  delta  EDI_TWO                          n=52 r=+0.039 perm_p=0.7760
+  delta  ASC11_COMPOSITE_BLISSFUL_UNITY   n=52 r=+0.095 perm_p=0.5080
+  theta  MEQ30_MEAN                       n=54 r=-0.102 perm_p=0.4410
+  theta  EDI_TWO                          n=52 r=-0.206 perm_p=0.1450
+  theta  ASC11_COMPOSITE_BLISSFUL_UNITY   n=52 r=-0.069 perm_p=0.6240
+  alpha  MEQ30_MEAN                       n=54 r=+0.221 perm_p=0.1100
+  alpha  EDI_TWO                          n=52 r=-0.057 perm_p=0.7010
+  alpha  ASC11_COMPOSITE_BLISSFUL_UNITY   n=52 r=+0.104 perm_p=0.4750
+  beta   MEQ30_MEAN                       n=54 r=+0.137 perm_p=0.3070
+  beta   EDI_TWO                          n=52 r=+0.224 perm_p=0.1130
+  beta   ASC11_COMPOSITE_BLISSFUL_UNITY   n=52 r=+0.282 perm_p=0.0430
+  gamma  MEQ30_MEAN                       n=54 r=-0.065 perm_p=0.6210
+  gamma  EDI_TWO                          n=52 r=-0.014 perm_p=0.9070
+  gamma  ASC11_COMPOSITE_BLISSFUL_UNITY   n=52 r=+0.036 perm_p=0.7870
+done

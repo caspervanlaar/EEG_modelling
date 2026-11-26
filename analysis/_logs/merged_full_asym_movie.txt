@@ -1,0 +1,17 @@
+=== DIRECTIONAL ASYMMETRY: (DMN->CEN delta) - (CEN->DMN delta), per band, paired within subject ===
+  delta  mean_diff=+0.0099 p=0.7637 n=54
+  theta  mean_diff=-0.0377 p=0.1527 n=54
+  alpha  mean_diff=-0.0395 p=0.1685 n=54
+  beta   mean_diff=-0.0370 p=0.0605 n=54
+  gamma  mean_diff=+0.0201 p=0.4334 n=54
+
+=== COMBINED theta+beta DMN->CEN vs CEN->DMN (band-combined z) ===
+  theta: d_shift=-0.0157, c_shift=+0.0219, asym_z_wilcox_p=0.1527
+  beta: d_shift=-0.0108, c_shift=+0.0262, asym_z_wilcox_p=0.0605
+
+=== combined across bands via mean z per subject (theta,beta) ===
+  combined asym p=0.0254, mean=-0.0373, frac<0=0.57
+
+=== gamma DMN->CEN delta distribution + MEQ relationship ===
+  n=54 min=-0.1000 max=+0.1333 mean=+0.0052 median=+0.0167 frac<0=0.41
+done

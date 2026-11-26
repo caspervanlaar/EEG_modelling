@@ -1,0 +1,23 @@
+
+===== STAGE 3 (C1+C2+C3): surrogate & shuffle nulls =====
+  -- C1: phase-randomized surrogate null (100/subject/session) --
+     surrogate = phase-randomize the DECIMATED band signal then refit GC
+     (equivalent resolution to the analysed signal; ~6x faster than raw).
+      [rest/gamma/DMN->CEN] surrogate 20/100 (148s)
+      [rest/gamma/DMN->CEN] surrogate 40/100 (251s)
+      [rest/gamma/DMN->CEN] surrogate 60/100 (354s)
+      [rest/gamma/DMN->CEN] surrogate 80/100 (459s)
+      [rest/gamma/DMN->CEN] surrogate 100/100 (563s)
+  C1 rest     gamma/DMN->CEN MEQ30_MEAN                   n=56 r_obs=-0.319 surrogate r_mean=-0.082 (sd=0.130) p_null=0.040 [563s]
+      [meditation/gamma/CEN->CEN] surrogate 20/100 (150s)
+      [meditation/gamma/CEN->CEN] surrogate 40/100 (253s)
+      [meditation/gamma/CEN->CEN] surrogate 60/100 (365s)
+      [meditation/gamma/CEN->CEN] surrogate 80/100 (480s)
+      [meditation/gamma/CEN->CEN] surrogate 100/100 (581s)
+  C1 meditation gamma/CEN->CEN ASC11_UNITY                  n=52 r_obs=+0.401 surrogate r_mean=+0.027 (sd=0.140) p_null=0.000 [581s]
+      [music/beta/DMN->DMN] surrogate 20/100 (241s)
+      [music/beta/DMN->DMN] surrogate 40/100 (425s)
+      [music/beta/DMN->DMN] surrogate 60/100 (611s)
+      [music/beta/DMN->DMN] surrogate 80/100 (797s)
+      [music/beta/DMN->DMN] surrogate 100/100 (983s)
+  C1 music    beta/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=54 r_obs=-0.294 surrogate r_mean=-0.024 (sd=0.128) p_null=0.010 [983s]

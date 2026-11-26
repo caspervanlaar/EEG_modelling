@@ -1,0 +1,16 @@
+=== DIRECTIONAL ASYMMETRY: (DMN->CEN delta) - (CEN->DMN delta), per band, paired within subject ===
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/scipy/_lib/_util.py:880: SmallSampleWarning: One or more sample arguments is too small; all returned values will be NaN. See documentation for sample size requirements.
+  return fun(*args, **kwargs)
+Traceback (most recent call last):
+  File "/home/caspa/Projects/EEG_modelling/analysis/var16_freq_asym.py", line 35, in <module>
+    ci=st.bootstrap((x,),np.mean,n_resamples=20000,random_state=1)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/scipy/_lib/_util.py", line 307, in wrapper
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/scipy/stats/_resampling.py", line 625, in bootstrap
+    args = _bootstrap_iv(data, statistic, vectorized, paired, axis,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/scipy/stats/_resampling.py", line 207, in _bootstrap_iv
+    raise ValueError("each sample in `data` must contain two or more "
+ValueError: each sample in `data` must contain two or more observations along `axis`.

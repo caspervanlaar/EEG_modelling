@@ -1,0 +1,302 @@
+
+===== STAGE 0 (A3): within-ses-01 half-split DIRECTION GATE =====
+Placebo delta = GC(half2) - GC(half1) of the NO-DRUG ses-01 recording.
+Must NOT predict ses-02 scores; if it does the 'drug delta' is partly an
+individual-differences marker, not a drug effect.
+
+  placebo broadband ridge | rest       MEQ30_MEAN                       n=60 r=-0.402 perm_p=0.0545
+  placebo broadband ridge | rest       EDI_TWO                          n=58 r=+0.013 perm_p=0.9500
+  placebo broadband ridge | rest       ASC11_COMPOSITE_BLISSFUL_UNITY   n=58 r=+0.130 perm_p=0.5095
+  placebo broadband ridge | rest       ASC11_UNITY                      n=56 r=+0.109 perm_p=0.5885
+  placebo band-cell       | rest       gamma/DMN->CEN MEQ30_MEAN                       n=60 r=+0.250 perm_p=0.0595
+  placebo band-cell       | rest       delta/DMN->CEN EDI_TWO                          n=58 r=+0.008 perm_p=0.9470
+  placebo band-cell       | rest       delta/DMN->CEN ASC11_UNITY                      n=56 r=+0.120 perm_p=0.3710
+  placebo broadband ridge | music      MEQ30_MEAN                       n=60 r=-0.233 perm_p=0.2085
+  placebo broadband ridge | music      EDI_TWO                          n=58 r=+0.014 perm_p=0.9490
+  placebo broadband ridge | music      ASC11_COMPOSITE_BLISSFUL_UNITY   n=58 r=-0.031 perm_p=0.8640
+  placebo broadband ridge | music      ASC11_UNITY                      n=56 r=+0.117 perm_p=0.5615
+  placebo band-cell       | music      beta/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY   n=58 r=-0.071 perm_p=0.5985
+  placebo band-cell       | music      delta/CEN->DMN ASC11_UNITY                      n=56 r=-0.153 perm_p=0.2665
+  placebo broadband ridge | movie      MEQ30_MEAN                       n=58 r=-0.418 perm_p=0.0520
+  placebo broadband ridge | movie      EDI_TWO                          n=56 r=-0.129 perm_p=0.5350
+  placebo broadband ridge | movie      ASC11_COMPOSITE_BLISSFUL_UNITY   n=56 r=-0.115 perm_p=0.5795
+  placebo broadband ridge | movie      ASC11_UNITY                      n=54 r=-0.178 perm_p=0.4165
+  placebo band-cell       | movie      theta/DMN->DMN EDI_TWO                          n=56 r=-0.003 perm_p=0.9875
+  placebo broadband ridge | meditation MEQ30_MEAN                       n=60 r=-0.198 perm_p=0.2545
+  placebo broadband ridge | meditation EDI_TWO                          n=58 r=-0.008 perm_p=0.9705
+  placebo broadband ridge | meditation ASC11_COMPOSITE_BLISSFUL_UNITY   n=58 r=-0.204 perm_p=0.2715
+  placebo broadband ridge | meditation ASC11_UNITY                      n=56 r=-0.359 perm_p=0.0490  <-- GATE FAIL
+  placebo band-cell       | meditation gamma/CEN->CEN ASC11_UNITY                      n=56 r=-0.108 perm_p=0.4400
+  placebo band-cell       | meditation alpha/DMN->DMN MEQ30_MEAN                       n=60 r=+0.028 perm_p=0.8455
+  placebo band-cell       | meditation alpha/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY   n=58 r=-0.200 perm_p=0.1245
+  placebo band-cell       | meditation alpha/DMN->DMN ASC11_BLISSFUL                   n=57 r=-0.223 perm_p=0.0810
+  placebo band-cell       | meditation alpha/DMN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=57 r=-0.197 perm_p=0.1540
+  placebo band-cell       | meditation alpha/CEN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=57 r=-0.110 perm_p=0.4275
+  placebo band-cell       | meditation alpha/DMN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=57 r=-0.231 perm_p=0.0860
+  placebo band-cell       | meditation alpha/CEN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY   n=58 r=-0.102 perm_p=0.4560
+  placebo band-cell       | meditation alpha/CEN->CEN ASC11_BLISSFUL                   n=57 r=-0.073 perm_p=0.5960
+  placebo band-cell       | meditation alpha/CEN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=57 r=-0.135 perm_p=0.3260
+  gate: placebo-delta does not predict ses-02 scores (proceeding)
+
+
+===== STAGE 1 (A1+A2): paired bootstrap + subject-parity split-half =====
+  ridge  rest       MEQ30_MEAN                       n=56 r0=-0.491 refit_med=-0.007 refit_CI=[-0.458,+0.416] same_sgn=0.52
+         pred_CI=[-0.635,-0.306] dropk_CI=[-0.657,-0.131] dropk_frac_same=0.99 split=+0.26/-0.39 LOO=[-0.588,-0.184]
+  ridge  rest       EDI_TWO                          n=54 r0=-0.619 refit_med=-0.026 refit_CI=[-0.490,+0.373] same_sgn=0.55
+         pred_CI=[-0.740,-0.478] dropk_CI=[-0.751,-0.275] dropk_frac_same=1.00 split=-0.26/-0.35 LOO=[-0.747,-0.365]
+  ridge  movie      MEQ30_MEAN                       n=54 r0=-0.516 refit_med=-0.019 refit_CI=[-0.441,+0.357] same_sgn=0.53
+         pred_CI=[-0.655,-0.337] dropk_CI=[-0.640,-0.216] dropk_frac_same=1.00 split=-0.25/-0.15 LOO=[-0.591,-0.309]
+  ridge  meditation EDI_TWO                          n=54 r0=-0.513 refit_med=-0.005 refit_CI=[-0.451,+0.390] same_sgn=0.51
+         pred_CI=[-0.672,-0.326] dropk_CI=[-0.693,-0.215] dropk_frac_same=1.00 split=-0.50/+0.03 LOO=[-0.632,-0.307]
+  cell   meditation gamma/CEN->CEN ASC11_UNITY              n=52 r0=+0.401 boot_med=+0.408 CI=[+0.205,+0.595] same_sgn=1.00 split=+0.45/+0.33
+  cell   rest       gamma/DMN->CEN MEQ30_MEAN               n=56 r0=-0.319 boot_med=-0.323 CI=[-0.580,-0.024] same_sgn=0.98 split=-0.53/-0.04
+  cell   meditation alpha/DMN->DMN MEQ30_MEAN               n=56 r0=-0.351 boot_med=-0.354 CI=[-0.571,-0.090] same_sgn=1.00 split=-0.44/-0.22
+  cell   meditation alpha/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=54 r0=-0.390 boot_med=-0.397 CI=[-0.610,-0.123] same_sgn=1.00 split=-0.51/-0.25
+  cell   meditation alpha/DMN->DMN ASC11_BLISSFUL           n=53 r0=-0.371 boot_med=-0.373 CI=[-0.577,-0.119] same_sgn=1.00 split=-0.55/-0.16
+  cell   meditation alpha/DMN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=-0.432 boot_med=-0.432 CI=[-0.626,-0.182] same_sgn=1.00 split=-0.55/-0.29
+  cell   meditation alpha/CEN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=-0.304 boot_med=-0.305 CI=[-0.516,-0.047] same_sgn=0.99 split=-0.47/-0.05
+  cell   meditation alpha/DMN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.301 boot_med=+0.312 CI=[+0.060,+0.522] same_sgn=0.99 split=+0.46/+0.10
+  cell   meditation alpha/CEN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=54 r0=+0.320 boot_med=+0.324 CI=[+0.065,+0.541] same_sgn=0.99 split=+0.49/+0.10
+  cell   meditation alpha/CEN->CEN ASC11_BLISSFUL           n=53 r0=+0.321 boot_med=+0.323 CI=[+0.057,+0.529] same_sgn=0.99 split=+0.53/+0.04
+  cell   meditation alpha/CEN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.364 boot_med=+0.372 CI=[+0.125,+0.583] same_sgn=1.00 split=+0.50/+0.17
+  cell   movie      theta/DMN->DMN EDI_TWO                  n=52 r0=+0.338 boot_med=+0.346 CI=[+0.073,+0.554] same_sgn=1.00 split=+0.52/+0.06
+  cell   music      delta/CEN->DMN ASC11_UNITY              n=52 r0=-0.358 boot_med=-0.362 CI=[-0.538,-0.150] same_sgn=1.00 split=-0.41/-0.29
+  cell   rest       delta/DMN->CEN EDI_TWO                  n=54 r0=-0.342 boot_med=-0.348 CI=[-0.528,-0.156] same_sgn=1.00 split=-0.40/-0.30
+  cell   rest       delta/DMN->CEN ASC11_UNITY              n=52 r0=-0.345 boot_med=-0.351 CI=[-0.556,-0.129] same_sgn=1.00 split=-0.43/-0.29
+  cell   meditation gamma/CEN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.384 boot_med=+0.391 CI=[+0.163,+0.584] same_sgn=1.00 split=+0.53/+0.18
+  edge   movie      gamma/F8->FP1 EDI_TWO                  n=52 r0=-0.513 boot_med=-0.524 CI=[-0.658,-0.351] same_sgn=1.00
+  edge   movie      theta/F3->FP2 ASC11_INSIGHTFUL         n=48 r0=-0.073 boot_med=-0.079 CI=[-0.380,+0.258] same_sgn=0.67
+  edge   meditation gamma/PZ->P8 ASC11_INSIGHTFUL         n=50 r0=+0.504 boot_med=+0.504 CI=[+0.257,+0.686] same_sgn=1.00
+  edge   meditation gamma/P3->P8 ASC11_INSIGHTFUL         n=50 r0=+0.512 boot_med=+0.515 CI=[+0.240,+0.698] same_sgn=1.00
+  edge   meditation gamma/POZ->P8 ASC11_INSIGHTFUL         n=50 r0=+0.473 boot_med=+0.479 CI=[+0.212,+0.636] same_sgn=1.00
+  edge*  meditation theta/P3->FP1 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.428 boot_med=+0.433 CI=[+0.218,+0.594] same_sgn=1.00
+  edge*  meditation theta/P3->F3 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.426 boot_med=+0.428 CI=[+0.210,+0.594] same_sgn=1.00
+  edge*  meditation theta/P3->PZ ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.445 boot_med=+0.450 CI=[+0.251,+0.594] same_sgn=1.00
+  edge*  meditation theta/P3->P8 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.433 boot_med=+0.438 CI=[+0.263,+0.570] same_sgn=1.00
+  edge*  meditation theta/P3->F4 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.455 boot_med=+0.468 CI=[+0.285,+0.597] same_sgn=1.00
+  edge*  meditation theta/P3->F8 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.419 boot_med=+0.430 CI=[+0.208,+0.573] same_sgn=1.00
+  edge*  meditation theta/P3->F1 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.429 boot_med=+0.437 CI=[+0.255,+0.585] same_sgn=1.00
+  edge*  meditation theta/P3->POZ ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.425 boot_med=+0.428 CI=[+0.187,+0.578] same_sgn=1.00
+  edge*  meditation theta/P3->CPZ ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.470 boot_med=+0.475 CI=[+0.312,+0.610] same_sgn=1.00
+  edge*  meditation theta/P3->F2 ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r0=+0.470 boot_med=+0.480 CI=[+0.321,+0.615] same_sgn=1.00
+  partial music    beta/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=54 pr0=-0.337 boot_med=-0.345 CI=[-0.531,-0.124] same_sgn=1.00 split=-0.12/-0.48
+  partial movie    beta/DMN->CEN ASC11_UNITY              n=50 pr0=+0.319 boot_med=+0.342 CI=[+0.046,+0.587] same_sgn=0.99 split=+0.33/+0.33
+  partial meditation gamma/CEN->CEN ASC11_UNITY              n=52 pr0=+0.422 boot_med=+0.418 CI=[+0.226,+0.590] same_sgn=1.00 split=+0.42/+0.45
+
+===== STAGE 2 (B1+B2): trait-confound control =====
+/home/caspa/Projects/EEG_modelling/analysis/var16_robust.py:510: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  "ASQ_APPROVAL", "ASQ_PREOCCUPATION"]].mean(1)
+  trait subjects: 65; overlap cols: ['AIMS_AIMS', 'OPENNESS_RAW', 'FFMQ_OBSERVE', 'DASS_DEPRESSION', 'ASQ_COMPOSITE']
+  -- B1: broadband ridge with/without 5 trait covariates (ses-01) --
+  ridge+trait rest     MEQ30_MEAN                       n=55 r0=-0.184(p=0.399) r_trait=-0.244(p=0.226) d=-0.060
+  ridge+trait rest     EDI_TWO                          n=53 r0=-0.365(p=0.109) r_trait=-0.413(p=0.045) d=-0.049
+  ridge+trait rest     ASC11_COMPOSITE_BLISSFUL_UNITY   n=53 r0=+0.007(p=0.976) r_trait=+0.048(p=0.815) d=+0.041
+  ridge+trait music    MEQ30_MEAN                       n=55 r0=+0.085(p=0.678) r_trait=-0.103(p=0.618) d=-0.188
+  ridge+trait music    EDI_TWO                          n=53 r0=-0.120(p=0.601) r_trait=-0.184(p=0.374) d=-0.063
+  ridge+trait music    ASC11_COMPOSITE_BLISSFUL_UNITY   n=53 r0=-0.376(p=0.085) r_trait=-0.084(p=0.686) d=+0.292
+  ridge+trait movie    MEQ30_MEAN                       n=53 r0=-0.366(p=0.093) r_trait=-0.300(p=0.144) d=+0.066
+  ridge+trait movie    EDI_TWO                          n=51 r0=-0.050(p=0.815) r_trait=-0.187(p=0.356) d=-0.137
+  ridge+trait movie    ASC11_COMPOSITE_BLISSFUL_UNITY   n=51 r0=-0.185(p=0.401) r_trait=+0.145(p=0.493) d=+0.331
+  ridge+trait meditation MEQ30_MEAN                       n=55 r0=-0.179(p=0.406) r_trait=-0.272(p=0.179) d=-0.093
+  ridge+trait meditation EDI_TWO                          n=53 r0=-0.454(p=0.047) r_trait=-0.428(p=0.040) d=+0.027
+  ridge+trait meditation ASC11_COMPOSITE_BLISSFUL_UNITY   n=53 r0=-0.285(p=0.201) r_trait=+0.029(p=0.904) d=+0.314
+  -- B2: extended partial-r with trait covariates (only step-5 sig cells) --
+  pr+trait rest     delta/DMN->DMN ASC11_BLISSFUL             n=52 pr_base=+0.188 pr_trait=+0.136 p=0.3669
+  pr+trait rest     delta/DMN->CEN MEQ30_MEAN                 n=55 pr_base=-0.250 pr_trait=-0.296 p=0.0388
+  pr+trait rest     delta/DMN->CEN EDI_TWO                    n=53 pr_base=-0.338 pr_trait=-0.411 p=0.0041
+  pr+trait rest     delta/DMN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.246 pr_trait=-0.258 p=0.0804
+  pr+trait rest     delta/DMN->CEN ASC11_UNITY                n=51 pr_base=-0.294 pr_trait=-0.317 p=0.0336
+  pr+trait rest     delta/DMN->CEN ASC11_INSIGHTFUL           n=49 pr_base=-0.206 pr_trait=-0.275 p=0.0742
+  pr+trait rest     delta/DMN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=-0.220 pr_trait=-0.243 p=0.1033
+  pr+trait rest     delta/CEN->DMN MEQ30_MEAN                 n=55 pr_base=+0.225 pr_trait=+0.228 p=0.1156
+  pr+trait rest     delta/CEN->DMN EDI_TWO                    n=53 pr_base=+0.308 pr_trait=+0.360 p=0.0131
+  pr+trait rest     delta/CEN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=+0.272 pr_trait=+0.268 p=0.0690
+  pr+trait rest     delta/CEN->DMN ASC11_UNITY                n=51 pr_base=+0.243 pr_trait=+0.237 p=0.1177
+  pr+trait rest     delta/CEN->DMN ASC11_BLISSFUL             n=52 pr_base=+0.230 pr_trait=+0.228 p=0.1271
+  pr+trait rest     delta/CEN->DMN ASC11_INSIGHTFUL           n=49 pr_base=+0.203 pr_trait=+0.228 p=0.1417
+  pr+trait rest     delta/CEN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=+0.245 pr_trait=+0.236 p=0.1149
+  pr+trait rest     delta/CEN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.185 pr_trait=-0.147 p=0.3254
+  pr+trait rest     delta/CEN->CEN ASC11_BLISSFUL             n=52 pr_base=-0.240 pr_trait=-0.199 p=0.1841
+  pr+trait rest     theta/DMN->CEN MEQ30_MEAN                 n=55 pr_base=+0.223 pr_trait=+0.156 p=0.2858
+  pr+trait rest     theta/DMN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=+0.250 pr_trait=+0.203 p=0.1716
+  pr+trait rest     theta/DMN->CEN ASC11_UNITY                n=51 pr_base=+0.343 pr_trait=+0.293 p=0.0507
+  pr+trait rest     theta/DMN->CEN ASC11_INSIGHTFUL           n=49 pr_base=+0.254 pr_trait=+0.200 p=0.1981
+  pr+trait rest     theta/DMN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=+0.295 pr_trait=+0.239 p=0.1093
+  pr+trait rest     theta/CEN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.183 pr_trait=-0.166 p=0.2662
+  pr+trait rest     theta/CEN->DMN ASC11_UNITY                n=51 pr_base=-0.242 pr_trait=-0.209 p=0.1678
+  pr+trait rest     theta/CEN->DMN ASC11_INSIGHTFUL           n=49 pr_base=-0.274 pr_trait=-0.199 p=0.2004
+  pr+trait rest     theta/CEN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=-0.225 pr_trait=-0.201 p=0.1797
+  pr+trait rest     alpha/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=+0.196 pr_trait=+0.165 p=0.2671
+  pr+trait rest     alpha/DMN->DMN ASC11_BLISSFUL             n=52 pr_base=+0.276 pr_trait=+0.237 p=0.1121
+  pr+trait rest     alpha/DMN->DMN ASC11_INSIGHTFUL           n=49 pr_base=+0.183 pr_trait=+0.237 p=0.1263
+  pr+trait rest     alpha/DMN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.294 pr_trait=-0.308 p=0.0354
+  pr+trait rest     alpha/DMN->CEN ASC11_BLISSFUL             n=52 pr_base=-0.333 pr_trait=-0.352 p=0.0164
+  pr+trait rest     alpha/DMN->CEN ASC11_INSIGHTFUL           n=49 pr_base=-0.338 pr_trait=-0.392 p=0.0094
+  pr+trait rest     alpha/DMN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=-0.261 pr_trait=-0.297 p=0.0452
+  pr+trait rest     alpha/CEN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=+0.185 pr_trait=+0.245 p=0.0972
+  pr+trait rest     alpha/CEN->DMN ASC11_BLISSFUL             n=52 pr_base=+0.213 pr_trait=+0.279 p=0.0603
+  pr+trait rest     alpha/CEN->DMN ASC11_INSIGHTFUL           n=49 pr_base=+0.224 pr_trait=+0.311 p=0.0423
+  pr+trait rest     beta/DMN->DMN ASC11_UNITY                n=51 pr_base=+0.237 pr_trait=+0.273 p=0.0698
+  pr+trait rest     beta/DMN->DMN ASC11_INSIGHTFUL           n=49 pr_base=+0.267 pr_trait=+0.222 p=0.1530
+  pr+trait rest     beta/DMN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=+0.216 pr_trait=+0.275 p=0.0640
+  pr+trait rest     beta/CEN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.217 pr_trait=-0.220 p=0.1370
+  pr+trait rest     beta/CEN->CEN ASC11_BLISSFUL             n=52 pr_base=-0.215 pr_trait=-0.214 p=0.1529
+  pr+trait rest     beta/CEN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=-0.277 pr_trait=-0.268 p=0.0719
+  pr+trait rest     gamma/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=+0.190 pr_trait=+0.200 p=0.1778
+  pr+trait rest     gamma/DMN->DMN ASC11_BLISSFUL             n=52 pr_base=+0.205 pr_trait=+0.222 p=0.1375
+  pr+trait rest     gamma/DMN->CEN MEQ30_MEAN                 n=55 pr_base=-0.336 pr_trait=-0.361 p=0.0108
+  pr+trait rest     gamma/DMN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.268 pr_trait=-0.339 p=0.0199
+  pr+trait rest     gamma/DMN->CEN ASC11_UNITY                n=51 pr_base=-0.230 pr_trait=-0.221 p=0.1449
+  pr+trait rest     gamma/DMN->CEN ASC11_BLISSFUL             n=52 pr_base=-0.280 pr_trait=-0.363 p=0.0133
+  pr+trait rest     gamma/DMN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=-0.284 pr_trait=-0.345 p=0.0189
+  pr+trait rest     gamma/CEN->CEN MEQ30_MEAN                 n=55 pr_base=+0.268 pr_trait=+0.290 p=0.0430
+  pr+trait rest     gamma/CEN->CEN EDI_TWO                    n=53 pr_base=+0.201 pr_trait=+0.189 p=0.2035
+  pr+trait rest     gamma/CEN->CEN ASC11_UNITY                n=51 pr_base=+0.199 pr_trait=+0.113 p=0.4585
+  pr+trait music    delta/CEN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.184 pr_trait=-0.155 p=0.2980
+  pr+trait music    delta/CEN->DMN ASC11_UNITY                n=51 pr_base=-0.246 pr_trait=-0.224 p=0.1391
+  pr+trait music    delta/CEN->DMN ASC11_INSIGHTFUL           n=49 pr_base=-0.181 pr_trait=-0.289 p=0.0601
+  pr+trait music    delta/CEN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=-0.203 pr_trait=-0.173 p=0.2508
+  pr+trait music    delta/CEN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=+0.183 pr_trait=+0.145 p=0.3294
+  pr+trait music    delta/CEN->CEN ASC11_UNITY                n=51 pr_base=+0.250 pr_trait=+0.228 p=0.1317
+  pr+trait music    theta/DMN->CEN ASC11_BLISSFUL             n=52 pr_base=-0.220 pr_trait=-0.056 p=0.7131
+  pr+trait music    alpha/CEN->CEN ASC11_INSIGHTFUL           n=49 pr_base=+0.189 pr_trait=+0.133 p=0.3961
+  pr+trait music    beta/DMN->DMN MEQ30_MEAN                 n=55 pr_base=-0.240 pr_trait=-0.264 p=0.0667
+  pr+trait music    beta/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.327 pr_trait=-0.264 p=0.0726
+  pr+trait music    beta/DMN->DMN ASC11_UNITY                n=51 pr_base=-0.237 pr_trait=-0.182 p=0.2312
+  pr+trait music    beta/DMN->DMN ASC11_BLISSFUL             n=52 pr_base=-0.297 pr_trait=-0.252 p=0.0912
+  pr+trait music    beta/DMN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=-0.290 pr_trait=-0.258 p=0.0836
+  pr+trait music    beta/DMN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=+0.267 pr_trait=+0.277 p=0.0596
+  pr+trait music    beta/DMN->CEN ASC11_UNITY                n=51 pr_base=+0.231 pr_trait=+0.233 p=0.1230
+  pr+trait music    beta/DMN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=+0.254 pr_trait=+0.279 p=0.0600
+  pr+trait music    beta/CEN->DMN ASC11_UNITY                n=51 pr_base=-0.188 pr_trait=-0.211 p=0.1643
+  pr+trait music    beta/CEN->CEN ASC11_INSIGHTFUL           n=49 pr_base=-0.192 pr_trait=-0.156 p=0.3193
+  pr+trait music    gamma/DMN->DMN MEQ30_MEAN                 n=55 pr_base=+0.193 pr_trait=+0.171 p=0.2400
+  pr+trait music    gamma/DMN->DMN EDI_TWO                    n=53 pr_base=+0.187 pr_trait=+0.151 p=0.3113
+  pr+trait music    gamma/DMN->CEN ASC11_UNITY                n=51 pr_base=+0.186 pr_trait=+0.292 p=0.0514
+  pr+trait music    gamma/CEN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.291 pr_trait=-0.287 p=0.0502
+  pr+trait music    gamma/CEN->DMN ASC11_UNITY                n=51 pr_base=-0.238 pr_trait=-0.290 p=0.0537
+  pr+trait music    gamma/CEN->DMN ASC11_BLISSFUL             n=52 pr_base=-0.263 pr_trait=-0.243 p=0.1039
+  pr+trait music    gamma/CEN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=-0.229 pr_trait=-0.245 p=0.1006
+  pr+trait movie    delta/DMN->CEN ASC11_BLISSFUL             n=50 pr_base=+0.230 pr_trait=+0.109 p=0.4832
+  pr+trait movie    theta/DMN->DMN EDI_TWO                    n=51 pr_base=+0.304 pr_trait=+0.289 p=0.0540
+  pr+trait movie    theta/DMN->DMN ASC11_INSIGHTFUL           n=47 pr_base=+0.222 pr_trait=+0.188 p=0.2399
+  pr+trait movie    theta/DMN->CEN EDI_TWO                    n=51 pr_base=-0.200 pr_trait=-0.186 p=0.2216
+  pr+trait movie    theta/CEN->DMN ASC11_INSIGHTFUL           n=47 pr_base=+0.205 pr_trait=+0.167 p=0.2965
+  pr+trait movie    theta/CEN->CEN EDI_TWO                    n=51 pr_base=-0.201 pr_trait=-0.182 p=0.2323
+  pr+trait movie    theta/CEN->CEN ASC11_INSIGHTFUL           n=47 pr_base=-0.222 pr_trait=-0.184 p=0.2482
+  pr+trait movie    alpha/DMN->CEN MEQ30_MEAN                 n=53 pr_base=+0.308 pr_trait=+0.312 p=0.0329
+  pr+trait movie    alpha/DMN->CEN ASC11_INSIGHTFUL           n=47 pr_base=+0.290 pr_trait=+0.325 p=0.0379
+  pr+trait movie    alpha/DMN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=50 pr_base=+0.264 pr_trait=+0.177 p=0.2503
+  pr+trait movie    alpha/CEN->DMN MEQ30_MEAN                 n=53 pr_base=-0.284 pr_trait=-0.309 p=0.0346
+  pr+trait movie    alpha/CEN->DMN ASC11_UNITY                n=49 pr_base=-0.240 pr_trait=-0.197 p=0.2065
+  pr+trait movie    alpha/CEN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=50 pr_base=-0.217 pr_trait=-0.198 p=0.1986
+  pr+trait movie    beta/DMN->CEN EDI_TWO                    n=51 pr_base=+0.223 pr_trait=+0.197 p=0.1945
+  pr+trait movie    beta/DMN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=51 pr_base=+0.269 pr_trait=+0.186 p=0.2215
+  pr+trait movie    beta/DMN->CEN ASC11_UNITY                n=49 pr_base=+0.304 pr_trait=+0.242 p=0.1182
+  pr+trait movie    beta/DMN->CEN ASC11_BLISSFUL             n=50 pr_base=+0.237 pr_trait=+0.140 p=0.3632
+  pr+trait movie    beta/DMN->CEN ASC11_INSIGHTFUL           n=47 pr_base=+0.309 pr_trait=+0.374 p=0.0159
+  pr+trait movie    beta/DMN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=50 pr_base=+0.318 pr_trait=+0.240 p=0.1168
+  pr+trait movie    beta/CEN->DMN MEQ30_MEAN                 n=53 pr_base=-0.215 pr_trait=-0.182 p=0.2200
+  pr+trait movie    beta/CEN->DMN EDI_TWO                    n=51 pr_base=-0.215 pr_trait=-0.195 p=0.1994
+  pr+trait movie    beta/CEN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=51 pr_base=-0.186 pr_trait=-0.160 p=0.2936
+  pr+trait movie    beta/CEN->CEN ASC11_BLISSFUL             n=50 pr_base=-0.193 pr_trait=-0.176 p=0.2522
+  pr+trait movie    beta/CEN->CEN ASC11_INSIGHTFUL           n=47 pr_base=-0.320 pr_trait=-0.363 p=0.0198
+  pr+trait movie    gamma/CEN->DMN MEQ30_MEAN                 n=53 pr_base=-0.181 pr_trait=-0.229 p=0.1208
+  pr+trait movie    gamma/CEN->CEN MEQ30_MEAN                 n=53 pr_base=+0.204 pr_trait=+0.230 p=0.1196
+  pr+trait meditation delta/DMN->CEN MEQ30_MEAN                 n=55 pr_base=-0.220 pr_trait=-0.211 p=0.1458
+  pr+trait meditation delta/DMN->CEN EDI_TWO                    n=53 pr_base=-0.257 pr_trait=-0.235 p=0.1123
+  pr+trait meditation delta/DMN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.299 pr_trait=-0.248 p=0.0924
+  pr+trait meditation delta/DMN->CEN ASC11_UNITY                n=51 pr_base=-0.361 pr_trait=-0.303 p=0.0428
+  pr+trait meditation delta/DMN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=-0.272 pr_trait=-0.220 p=0.1409
+  pr+trait meditation delta/CEN->DMN ASC11_UNITY                n=51 pr_base=+0.234 pr_trait=+0.213 p=0.1593
+  pr+trait meditation theta/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=+0.302 pr_trait=+0.195 p=0.1883
+  pr+trait meditation theta/DMN->DMN ASC11_UNITY                n=51 pr_base=+0.297 pr_trait=+0.229 p=0.1306
+  pr+trait meditation theta/DMN->DMN ASC11_BLISSFUL             n=52 pr_base=+0.272 pr_trait=+0.111 p=0.4615
+  pr+trait meditation theta/DMN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=+0.280 pr_trait=+0.186 p=0.2163
+  pr+trait meditation theta/DMN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.183 pr_trait=-0.164 p=0.2700
+  pr+trait meditation theta/DMN->CEN ASC11_UNITY                n=51 pr_base=-0.274 pr_trait=-0.252 p=0.0949
+  pr+trait meditation theta/CEN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=+0.182 pr_trait=+0.123 p=0.4085
+  pr+trait meditation theta/CEN->DMN ASC11_UNITY                n=51 pr_base=+0.244 pr_trait=+0.190 p=0.2121
+  pr+trait meditation theta/CEN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.225 pr_trait=-0.119 p=0.4243
+  pr+trait meditation theta/CEN->CEN ASC11_UNITY                n=51 pr_base=-0.229 pr_trait=-0.148 p=0.3325
+  pr+trait meditation theta/CEN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=-0.198 pr_trait=-0.088 p=0.5617
+  pr+trait meditation alpha/DMN->DMN MEQ30_MEAN                 n=55 pr_base=-0.340 pr_trait=-0.444 p=0.0014
+  pr+trait meditation alpha/DMN->DMN EDI_TWO                    n=53 pr_base=-0.271 pr_trait=-0.316 p=0.0304
+  pr+trait meditation alpha/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.344 pr_trait=-0.429 p=0.0026
+  pr+trait meditation alpha/DMN->DMN ASC11_UNITY                n=51 pr_base=-0.243 pr_trait=-0.297 p=0.0473
+  pr+trait meditation alpha/DMN->DMN ASC11_BLISSFUL             n=52 pr_base=-0.344 pr_trait=-0.440 p=0.0022
+  pr+trait meditation alpha/DMN->DMN ASC11_INSIGHTFUL           n=49 pr_base=-0.196 pr_trait=-0.316 p=0.0389
+  pr+trait meditation alpha/DMN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=-0.381 pr_trait=-0.492 p=0.0005
+  pr+trait meditation alpha/DMN->CEN MEQ30_MEAN                 n=55 pr_base=+0.190 pr_trait=+0.262 p=0.0695
+  pr+trait meditation alpha/DMN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=+0.260 pr_trait=+0.360 p=0.0129
+  pr+trait meditation alpha/DMN->CEN ASC11_UNITY                n=51 pr_base=+0.245 pr_trait=+0.307 p=0.0405
+  pr+trait meditation alpha/DMN->CEN ASC11_BLISSFUL             n=52 pr_base=+0.230 pr_trait=+0.331 p=0.0248
+  pr+trait meditation alpha/DMN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=+0.282 pr_trait=+0.395 p=0.0066
+  pr+trait meditation alpha/CEN->DMN MEQ30_MEAN                 n=55 pr_base=-0.218 pr_trait=-0.274 p=0.0569
+  pr+trait meditation alpha/CEN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.273 pr_trait=-0.329 p=0.0239
+  pr+trait meditation alpha/CEN->DMN ASC11_UNITY                n=51 pr_base=-0.233 pr_trait=-0.260 p=0.0845
+  pr+trait meditation alpha/CEN->DMN ASC11_BLISSFUL             n=52 pr_base=-0.266 pr_trait=-0.318 p=0.0311
+  pr+trait meditation alpha/CEN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=-0.306 pr_trait=-0.378 p=0.0096
+  pr+trait meditation alpha/CEN->CEN MEQ30_MEAN                 n=55 pr_base=+0.286 pr_trait=+0.351 p=0.0135
+  pr+trait meditation alpha/CEN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=+0.307 pr_trait=+0.350 p=0.0159
+  pr+trait meditation alpha/CEN->CEN ASC11_UNITY                n=51 pr_base=+0.219 pr_trait=+0.238 p=0.1147
+  pr+trait meditation alpha/CEN->CEN ASC11_BLISSFUL             n=52 pr_base=+0.317 pr_trait=+0.362 p=0.0135
+  pr+trait meditation alpha/CEN->CEN ASC11_INSIGHTFUL           n=49 pr_base=+0.180 pr_trait=+0.289 p=0.0598
+  pr+trait meditation alpha/CEN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=+0.345 pr_trait=+0.411 p=0.0046
+  pr+trait meditation beta/DMN->CEN MEQ30_MEAN                 n=55 pr_base=+0.193 pr_trait=+0.287 p=0.0457
+  pr+trait meditation gamma/DMN->DMN MEQ30_MEAN                 n=55 pr_base=-0.203 pr_trait=-0.220 p=0.1284
+  pr+trait meditation gamma/DMN->DMN EDI_TWO                    n=53 pr_base=-0.200 pr_trait=-0.181 p=0.2238
+  pr+trait meditation gamma/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=-0.303 pr_trait=-0.281 p=0.0555
+  pr+trait meditation gamma/DMN->DMN ASC11_UNITY                n=51 pr_base=-0.300 pr_trait=-0.255 p=0.0910
+  pr+trait meditation gamma/DMN->DMN ASC11_BLISSFUL             n=52 pr_base=-0.243 pr_trait=-0.243 p=0.1040
+  pr+trait meditation gamma/DMN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=-0.282 pr_trait=-0.264 p=0.0765
+  pr+trait meditation gamma/CEN->DMN MEQ30_MEAN                 n=55 pr_base=-0.198 pr_trait=-0.238 p=0.1001
+  pr+trait meditation gamma/CEN->CEN MEQ30_MEAN                 n=55 pr_base=+0.313 pr_trait=+0.316 p=0.0267
+  pr+trait meditation gamma/CEN->CEN EDI_TWO                    n=53 pr_base=+0.341 pr_trait=+0.351 p=0.0156
+  pr+trait meditation gamma/CEN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=53 pr_base=+0.374 pr_trait=+0.378 p=0.0089
+  pr+trait meditation gamma/CEN->CEN ASC11_UNITY                n=51 pr_base=+0.434 pr_trait=+0.436 p=0.0027
+  pr+trait meditation gamma/CEN->CEN ASC11_BLISSFUL             n=52 pr_base=+0.231 pr_trait=+0.237 p=0.1121
+  pr+trait meditation gamma/CEN->CEN ASC11_INSIGHTFUL           n=49 pr_base=+0.194 pr_trait=+0.179 p=0.2510
+  pr+trait meditation gamma/CEN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=52 pr_base=+0.393 pr_trait=+0.388 p=0.0077
+
+===== STAGE 3b (C2+C3): channel-relabel & edge-shuffle nulls =====
+  C2/C3 rest     gamma/DMN->CEN MEQ30_MEAN       n=56 r_obs=-0.319 C2 relabel p=0.008  C3 edge-shuffle p=0.017
+  C2/C3 meditation gamma/CEN->CEN ASC11_UNITY      n=52 r_obs=+0.401 C2 relabel p=0.007  C3 edge-shuffle p=0.002
+  C2/C3 meditation alpha/DMN->DMN MEQ30_MEAN       n=56 r_obs=-0.351 C2 relabel p=0.002  C3 edge-shuffle p=0.006
+  C2/C3 meditation alpha/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=54 r_obs=-0.390 C2 relabel p=0.003  C3 edge-shuffle p=0.003
+  C2/C3 meditation alpha/DMN->DMN ASC11_BLISSFUL   n=53 r_obs=-0.371 C2 relabel p=0.001  C3 edge-shuffle p=0.004
+  C2/C3 meditation alpha/DMN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r_obs=-0.432 C2 relabel p=0.004  C3 edge-shuffle p=0.000
+  C2/C3 meditation alpha/CEN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r_obs=-0.304 C2 relabel p=0.055  C3 edge-shuffle p=0.027
+  C2/C3 meditation alpha/DMN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r_obs=+0.301 C2 relabel p=0.033  C3 edge-shuffle p=0.025
+  C2/C3 meditation alpha/CEN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=54 r_obs=+0.320 C2 relabel p=0.021  C3 edge-shuffle p=0.017
+  C2/C3 meditation alpha/CEN->CEN ASC11_BLISSFUL   n=53 r_obs=+0.321 C2 relabel p=0.007  C3 edge-shuffle p=0.018
+  C2/C3 meditation alpha/CEN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r_obs=+0.364 C2 relabel p=0.014  C3 edge-shuffle p=0.009
+  C2/C3 movie    theta/DMN->DMN EDI_TWO          n=52 r_obs=+0.338 C2 relabel p=0.013  C3 edge-shuffle p=0.016
+  C2/C3 music    delta/CEN->DMN ASC11_UNITY      n=52 r_obs=-0.358 C2 relabel p=0.039  C3 edge-shuffle p=0.007
+  C2/C3 rest     delta/DMN->CEN EDI_TWO          n=54 r_obs=-0.342 C2 relabel p=0.003  C3 edge-shuffle p=0.011
+  C2/C3 rest     delta/DMN->CEN ASC11_UNITY      n=52 r_obs=-0.345 C2 relabel p=0.025  C3 edge-shuffle p=0.021
+  C2/C3 meditation gamma/CEN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r_obs=+0.384 C2 relabel p=0.006  C3 edge-shuffle p=0.004
+
+===== STAGE 5 (E2): Fisher-z CI + retrospective power =====
+  finding                                       n       r                 CI95 r_detect@80%
+  rest broadband MEQ30 ridge                   56  -0.491 [  -0.668,  -0.262]    0.367
+  rest broadband EDI ridge                     54  -0.619 [  -0.761,  -0.421]    0.373
+  movie broadband MEQ30 ridge                  54  -0.516 [  -0.689,  -0.288]    0.373
+  meditation broadband EDI ridge               54  -0.513 [  -0.686,  -0.284]    0.373
+  meditation gamma within-CEN ASC11_UNITY      52  +0.401 [  +0.144,  +0.607]    0.380
+  rest gamma CEN->DMN MEQ30                    56  -0.319 [  -0.537,  -0.061]    0.367
+  movie gamma Fp1->F8 EDI_TWO                  52  -0.513 [  -0.689,  -0.279]    0.380
+  meditation gamma P8->Pz ASC11_INSIGHT        50  +0.504 [  +0.262,  +0.686]    0.387
+  meditation alpha within-DMN ASC11-ASSOC      53  -0.432 [  -0.629,  -0.183]    0.377
+  meditation alpha within-CEN ASC11-ASSOC      53  +0.364 [  +0.104,  +0.577]    0.377
+  meditation alpha within-DMN MEQ30            56  -0.351 [  -0.562,  -0.097]    0.367
+  meditation alpha within-CEN ASC11-UNITY      54  +0.320 [  +0.057,  +0.541]    0.373
+  rest delta CEN->DMN EDI_TWO                  54  -0.342 [  -0.559,  -0.082]    0.373
+  music delta DMN->CEN ASC11_UNITY             52  -0.358 [  -0.575,  -0.094]    0.380
+  movie theta within-DMN EDI_TWO               52  +0.338 [  +0.072,  +0.559]    0.380
+  meditation theta P3->F8 ASC11-ASSOC          53  +0.419 [  +0.168,  +0.619]    0.377
+  meditation theta P3->CPz ASC11-ASSOC         53  +0.470 [  +0.229,  +0.657]    0.377
+
+  wrote /home/caspa/Documents/Documents/A_Casper/Brein/A_Monash/EEG_modelling/data/plots_by_area/proposal_framework/robust_lowband_full/var16_robust_summary.csv (288 rows)
+
+done

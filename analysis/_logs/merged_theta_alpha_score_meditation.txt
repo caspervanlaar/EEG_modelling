@@ -1,0 +1,318 @@
+
+=== STEP 1: univariate block-density-delta vs scores, BH-FDR across (4 blocks x 5 bands) per outcome (meditation) ===
+  -- MEQ30_MEAN --
+    delta  DMN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  DMN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    theta  DMN->DMN r=+0.042 perm_p=0.7650 q_bh=0.9400 n=56
+    theta  DMN->CEN r=+0.019 perm_p=0.8960 q_bh=0.9400 n=56
+    theta  CEN->DMN r=-0.022 perm_p=0.8770 q_bh=0.9400 n=56
+    theta  CEN->CEN r=-0.010 perm_p=0.9400 q_bh=0.9400 n=56
+    alpha  DMN->DMN r=-0.351 perm_p=0.0080 q_bh=0.1280 n=56
+    alpha  DMN->CEN r=+0.160 perm_p=0.2370 q_bh=0.3824 n=56
+    alpha  CEN->DMN r=-0.182 perm_p=0.1720 q_bh=0.3440 n=56
+    alpha  CEN->CEN r=+0.280 perm_p=0.0390 q_bh=0.1560 n=56
+    beta   DMN->DMN r=-0.239 perm_p=0.0730 q_bh=0.1947 n=56
+    beta   DMN->CEN r=+0.303 perm_p=0.0270 q_bh=0.1560 n=56
+    beta   CEN->DMN r=-0.253 perm_p=0.0650 q_bh=0.1947 n=56
+    beta   CEN->CEN r=+0.147 perm_p=0.2690 q_bh=0.3913 n=56
+    gamma  DMN->DMN r=-0.202 perm_p=0.1060 q_bh=0.2423 n=56
+    gamma  DMN->CEN r=-0.043 perm_p=0.7420 q_bh=0.9400 n=56
+    gamma  CEN->DMN r=-0.152 perm_p=0.2390 q_bh=0.3824 n=56
+    gamma  CEN->CEN r=+0.285 perm_p=0.0330 q_bh=0.1560 n=56
+  -- EDI_TWO --
+    delta  DMN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  DMN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    theta  DMN->DMN r=+0.136 perm_p=0.3180 q_bh=0.6360 n=54
+    theta  DMN->CEN r=-0.078 perm_p=0.5850 q_bh=0.7223 n=54
+    theta  CEN->DMN r=+0.075 perm_p=0.5940 q_bh=0.7223 n=54
+    theta  CEN->CEN r=-0.094 perm_p=0.4780 q_bh=0.7223 n=54
+    alpha  DMN->DMN r=-0.293 perm_p=0.0210 q_bh=0.2720 n=54
+    alpha  DMN->CEN r=+0.107 perm_p=0.4020 q_bh=0.7147 n=54
+    alpha  CEN->DMN r=-0.067 perm_p=0.6320 q_bh=0.7223 n=54
+    alpha  CEN->CEN r=+0.167 perm_p=0.2090 q_bh=0.6360 n=54
+    beta   DMN->DMN r=-0.049 perm_p=0.7440 q_bh=0.7936 n=54
+    beta   DMN->CEN r=+0.208 perm_p=0.1350 q_bh=0.6360 n=54
+    beta   CEN->DMN r=-0.164 perm_p=0.2170 q_bh=0.6360 n=54
+    beta   CEN->CEN r=+0.022 perm_p=0.8810 q_bh=0.8810 n=54
+    gamma  DMN->DMN r=-0.168 perm_p=0.2510 q_bh=0.6360 n=54
+    gamma  DMN->CEN r=-0.146 perm_p=0.2930 q_bh=0.6360 n=54
+    gamma  CEN->DMN r=-0.088 perm_p=0.5410 q_bh=0.7223 n=54
+    gamma  CEN->CEN r=+0.280 perm_p=0.0340 q_bh=0.2720 n=54
+  -- ASC11_COMPOSITE_BLISSFUL_UNITY --
+    delta  DMN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  DMN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    theta  DMN->DMN r=+0.328 perm_p=0.0140 q_bh=0.0640 n=54
+    theta  DMN->CEN r=-0.229 perm_p=0.0870 q_bh=0.1520 n=54
+    theta  CEN->DMN r=+0.217 perm_p=0.0950 q_bh=0.1520 n=54
+    theta  CEN->CEN r=-0.244 perm_p=0.0730 q_bh=0.1460 n=54
+    alpha  DMN->DMN r=-0.390 perm_p=0.0040 q_bh=0.0560 n=54
+    alpha  DMN->CEN r=+0.261 perm_p=0.0580 q_bh=0.1460 n=54
+    alpha  CEN->DMN r=-0.260 perm_p=0.0670 q_bh=0.1460 n=54
+    alpha  CEN->CEN r=+0.320 perm_p=0.0160 q_bh=0.0640 n=54
+    beta   DMN->DMN r=-0.156 perm_p=0.2850 q_bh=0.3508 n=54
+    beta   DMN->CEN r=+0.085 perm_p=0.5430 q_bh=0.5470 n=54
+    beta   CEN->DMN r=-0.123 perm_p=0.3550 q_bh=0.4057 n=54
+    beta   CEN->CEN r=+0.150 perm_p=0.2640 q_bh=0.3508 n=54
+    gamma  DMN->DMN r=-0.288 perm_p=0.0490 q_bh=0.1460 n=54
+    gamma  DMN->CEN r=-0.159 perm_p=0.2440 q_bh=0.3508 n=54
+    gamma  CEN->DMN r=-0.082 perm_p=0.5470 q_bh=0.5470 n=54
+    gamma  CEN->CEN r=+0.353 perm_p=0.0070 q_bh=0.0560 n=54
+  -- ASC11_UNITY --
+    delta  DMN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  DMN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    theta  DMN->DMN r=+0.301 perm_p=0.0340 q_bh=0.1360 n=52
+    theta  DMN->CEN r=-0.262 perm_p=0.0820 q_bh=0.1687 n=52
+    theta  CEN->DMN r=+0.238 perm_p=0.1160 q_bh=0.1687 n=52
+    theta  CEN->CEN r=-0.228 perm_p=0.1130 q_bh=0.1687 n=52
+    alpha  DMN->DMN r=-0.319 perm_p=0.0190 q_bh=0.1360 n=52
+    alpha  DMN->CEN r=+0.275 perm_p=0.0330 q_bh=0.1360 n=52
+    alpha  CEN->DMN r=-0.240 perm_p=0.0850 q_bh=0.1687 n=52
+    alpha  CEN->CEN r=+0.249 perm_p=0.0720 q_bh=0.1687 n=52
+    beta   DMN->DMN r=-0.231 perm_p=0.1030 q_bh=0.1687 n=52
+    beta   DMN->CEN r=+0.166 perm_p=0.2440 q_bh=0.2914 n=52
+    beta   CEN->DMN r=-0.162 perm_p=0.2550 q_bh=0.2914 n=52
+    beta   CEN->CEN r=+0.168 perm_p=0.2390 q_bh=0.2914 n=52
+    gamma  DMN->DMN r=-0.285 perm_p=0.0480 q_bh=0.1536 n=52
+    gamma  DMN->CEN r=-0.142 perm_p=0.3320 q_bh=0.3320 n=52
+    gamma  CEN->DMN r=-0.145 perm_p=0.2770 q_bh=0.2955 n=52
+    gamma  CEN->CEN r=+0.401 perm_p=0.0010 q_bh=0.0160 n=52 *
+  -- ASC11_BLISSFUL --
+    delta  DMN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  DMN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    theta  DMN->DMN r=+0.300 perm_p=0.0290 q_bh=0.1547 n=53
+    theta  DMN->CEN r=-0.144 perm_p=0.3040 q_bh=0.5093 n=53
+    theta  CEN->DMN r=+0.136 perm_p=0.3260 q_bh=0.5093 n=53
+    theta  CEN->CEN r=-0.200 perm_p=0.1360 q_bh=0.2720 n=53
+    alpha  DMN->DMN r=-0.371 perm_p=0.0060 q_bh=0.0960 n=53
+    alpha  DMN->CEN r=+0.209 perm_p=0.1150 q_bh=0.2629 n=53
+    alpha  CEN->DMN r=-0.239 perm_p=0.0810 q_bh=0.2160 n=53
+    alpha  CEN->CEN r=+0.321 perm_p=0.0150 q_bh=0.1200 n=53
+    beta   DMN->DMN r=-0.071 perm_p=0.6220 q_bh=0.7109 n=53
+    beta   DMN->CEN r=-0.010 perm_p=0.9510 q_bh=0.9510 n=53
+    beta   CEN->DMN r=-0.075 perm_p=0.6120 q_bh=0.7109 n=53
+    beta   CEN->CEN r=+0.126 perm_p=0.3820 q_bh=0.5093 n=53
+    gamma  DMN->DMN r=-0.245 perm_p=0.0650 q_bh=0.2160 n=53
+    gamma  DMN->CEN r=-0.120 perm_p=0.3710 q_bh=0.5093 n=53
+    gamma  CEN->DMN r=-0.018 perm_p=0.8890 q_bh=0.9483 n=53
+    gamma  CEN->CEN r=+0.242 perm_p=0.0730 q_bh=0.2160 n=53
+  -- ASC11_INSIGHTFUL --
+    delta  DMN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  DMN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    theta  DMN->DMN r=+0.040 perm_p=0.7880 q_bh=0.8512 n=50
+    theta  DMN->CEN r=+0.038 perm_p=0.7980 q_bh=0.8512 n=50
+    theta  CEN->DMN r=+0.001 perm_p=0.9910 q_bh=0.9910 n=50
+    theta  CEN->CEN r=-0.046 perm_p=0.7370 q_bh=0.8512 n=50
+    alpha  DMN->DMN r=-0.243 perm_p=0.1050 q_bh=0.4320 n=50
+    alpha  DMN->CEN r=+0.152 perm_p=0.3040 q_bh=0.6080 n=50
+    alpha  CEN->DMN r=-0.159 perm_p=0.2750 q_bh=0.6080 n=50
+    alpha  CEN->CEN r=+0.203 perm_p=0.1640 q_bh=0.4427 n=50
+    beta   DMN->DMN r=-0.201 perm_p=0.1660 q_bh=0.4427 n=50
+    beta   DMN->CEN r=+0.287 perm_p=0.0450 q_bh=0.4320 n=50
+    beta   CEN->DMN r=-0.045 perm_p=0.7740 q_bh=0.8512 n=50
+    beta   CEN->CEN r=-0.071 perm_p=0.6230 q_bh=0.8512 n=50
+    gamma  DMN->DMN r=-0.228 perm_p=0.1080 q_bh=0.4320 n=50
+    gamma  DMN->CEN r=-0.065 perm_p=0.6790 q_bh=0.8512 n=50
+    gamma  CEN->DMN r=-0.089 perm_p=0.5420 q_bh=0.8512 n=50
+    gamma  CEN->CEN r=+0.260 perm_p=0.0880 q_bh=0.4320 n=50
+  -- ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL --
+    delta  DMN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  DMN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->DMN r=+nan perm_p=nan q_bh=nan n=0
+    delta  CEN->CEN r=+nan perm_p=nan q_bh=nan n=0
+    theta  DMN->DMN r=+0.291 perm_p=0.0470 q_bh=0.1253 n=53
+    theta  DMN->CEN r=-0.159 perm_p=0.2750 q_bh=0.3269 n=53
+    theta  CEN->DMN r=+0.154 perm_p=0.2820 q_bh=0.3269 n=53
+    theta  CEN->CEN r=-0.203 perm_p=0.1430 q_bh=0.2860 n=53
+    alpha  DMN->DMN r=-0.432 perm_p=0.0010 q_bh=0.0160 n=53 *
+    alpha  DMN->CEN r=+0.301 perm_p=0.0210 q_bh=0.0768 n=53
+    alpha  CEN->DMN r=-0.304 perm_p=0.0240 q_bh=0.0768 n=53
+    alpha  CEN->CEN r=+0.364 perm_p=0.0050 q_bh=0.0267 n=53 *
+    beta   DMN->DMN r=-0.160 perm_p=0.2470 q_bh=0.3269 n=53
+    beta   DMN->CEN r=+0.108 perm_p=0.4520 q_bh=0.4520 n=53
+    beta   CEN->DMN r=-0.149 perm_p=0.2860 q_bh=0.3269 n=53
+    beta   CEN->CEN r=+0.159 perm_p=0.2420 q_bh=0.3269 n=53
+    gamma  DMN->DMN r=-0.276 perm_p=0.0590 q_bh=0.1349 n=53
+    gamma  DMN->CEN r=-0.151 perm_p=0.2800 q_bh=0.3269 n=53
+    gamma  CEN->DMN r=-0.127 perm_p=0.3830 q_bh=0.4085 n=53
+    gamma  CEN->CEN r=+0.384 perm_p=0.0040 q_bh=0.0267 n=53 *
+
+=== STEPS 2/6: multi-feature LOO ridge, delta (10k perm primary / 1k extra) ===
+  -- include=density --
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+    [density] MEQ30_MEAN                       n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+    [density] EDI_TWO                          n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+    [density] ASC11_COMPOSITE_BLISSFUL_UNITY   n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+    [density] ASC11_UNITY                      n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+    [density] ASC11_BLISSFUL                   n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+    [density] ASC11_INSIGHTFUL                 n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+    [density] ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+  -- include=all --
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:587: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3028: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+    [all] MEQ30_MEAN                       n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+    [all] EDI_TWO                          n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+    [all] ASC11_COMPOSITE_BLISSFUL_UNITY   n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+    [all] ASC11_UNITY                      n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+    [all] ASC11_BLISSFUL                   n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+    [all] ASC11_INSIGHTFUL                 n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+    [all] ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=0 ridge_delta r=+0.000 perm_p=1.0000 | power-only r=+nan perm_p=nan
+
+=== STEP 3: broadband(12) + band(40) combined ridge ===
+Traceback (most recent call last):
+  File "/home/caspa/Projects/EEG_modelling/analysis/var16_freq_score.py", line 365, in <module>
+    steps236(D, broad)
+  File "/home/caspa/Projects/EEG_modelling/analysis/var16_freq_score.py", line 232, in steps236
+    Xb = np.stack([broad[s] for s in subj])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/shape_base.py", line 454, in stack
+    raise ValueError('need at least one array to stack')
+ValueError: need at least one array to stack

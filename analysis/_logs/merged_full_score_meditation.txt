@@ -1,0 +1,255 @@
+
+=== STEP 1: univariate block-density-delta vs scores, BH-FDR across (4 blocks x 5 bands) per outcome (meditation) ===
+  -- MEQ30_MEAN --
+    delta  DMN->DMN r=+0.084 perm_p=0.5510 q_bh=0.8477 n=56
+    delta  DMN->CEN r=-0.171 perm_p=0.1920 q_bh=0.4267 n=56
+    delta  CEN->DMN r=+0.042 perm_p=0.7360 q_bh=0.9400 n=56
+    delta  CEN->CEN r=+0.032 perm_p=0.8050 q_bh=0.9400 n=56
+    theta  DMN->DMN r=+0.042 perm_p=0.7650 q_bh=0.9400 n=56
+    theta  DMN->CEN r=+0.019 perm_p=0.8960 q_bh=0.9400 n=56
+    theta  CEN->DMN r=-0.022 perm_p=0.8770 q_bh=0.9400 n=56
+    theta  CEN->CEN r=-0.010 perm_p=0.9400 q_bh=0.9400 n=56
+    alpha  DMN->DMN r=-0.351 perm_p=0.0080 q_bh=0.1600 n=56
+    alpha  DMN->CEN r=+0.160 perm_p=0.2370 q_bh=0.4345 n=56
+    alpha  CEN->DMN r=-0.182 perm_p=0.1720 q_bh=0.4267 n=56
+    alpha  CEN->CEN r=+0.280 perm_p=0.0390 q_bh=0.1950 n=56
+    beta   DMN->DMN r=-0.239 perm_p=0.0730 q_bh=0.2433 n=56
+    beta   DMN->CEN r=+0.303 perm_p=0.0270 q_bh=0.1950 n=56
+    beta   CEN->DMN r=-0.253 perm_p=0.0650 q_bh=0.2433 n=56
+    beta   CEN->CEN r=+0.147 perm_p=0.2690 q_bh=0.4483 n=56
+    gamma  DMN->DMN r=-0.202 perm_p=0.1060 q_bh=0.3029 n=56
+    gamma  DMN->CEN r=-0.043 perm_p=0.7420 q_bh=0.9400 n=56
+    gamma  CEN->DMN r=-0.152 perm_p=0.2390 q_bh=0.4345 n=56
+    gamma  CEN->CEN r=+0.285 perm_p=0.0330 q_bh=0.1950 n=56
+  -- EDI_TWO --
+    delta  DMN->DMN r=+0.069 perm_p=0.6310 q_bh=0.7900 n=54
+    delta  DMN->CEN r=-0.176 perm_p=0.2100 q_bh=0.7067 n=54
+    delta  CEN->DMN r=+0.042 perm_p=0.7630 q_bh=0.8032 n=54
+    delta  CEN->CEN r=+0.045 perm_p=0.7520 q_bh=0.8032 n=54
+    theta  DMN->DMN r=+0.136 perm_p=0.3180 q_bh=0.7067 n=54
+    theta  DMN->CEN r=-0.078 perm_p=0.5850 q_bh=0.7900 n=54
+    theta  CEN->DMN r=+0.075 perm_p=0.5940 q_bh=0.7900 n=54
+    theta  CEN->CEN r=-0.094 perm_p=0.4780 q_bh=0.7900 n=54
+    alpha  DMN->DMN r=-0.293 perm_p=0.0210 q_bh=0.3400 n=54
+    alpha  DMN->CEN r=+0.107 perm_p=0.4020 q_bh=0.7900 n=54
+    alpha  CEN->DMN r=-0.067 perm_p=0.6320 q_bh=0.7900 n=54
+    alpha  CEN->CEN r=+0.167 perm_p=0.2090 q_bh=0.7067 n=54
+    beta   DMN->DMN r=-0.049 perm_p=0.7440 q_bh=0.8032 n=54
+    beta   DMN->CEN r=+0.208 perm_p=0.1350 q_bh=0.7067 n=54
+    beta   CEN->DMN r=-0.164 perm_p=0.2170 q_bh=0.7067 n=54
+    beta   CEN->CEN r=+0.022 perm_p=0.8810 q_bh=0.8810 n=54
+    gamma  DMN->DMN r=-0.168 perm_p=0.2510 q_bh=0.7067 n=54
+    gamma  DMN->CEN r=-0.146 perm_p=0.2930 q_bh=0.7067 n=54
+    gamma  CEN->DMN r=-0.088 perm_p=0.5410 q_bh=0.7900 n=54
+    gamma  CEN->CEN r=+0.280 perm_p=0.0340 q_bh=0.3400 n=54
+  -- ASC11_COMPOSITE_BLISSFUL_UNITY --
+    delta  DMN->DMN r=+0.115 perm_p=0.3920 q_bh=0.4900 n=54
+    delta  DMN->CEN r=-0.203 perm_p=0.1320 q_bh=0.2400 n=54
+    delta  CEN->DMN r=+0.064 perm_p=0.6450 q_bh=0.6789 n=54
+    delta  CEN->CEN r=+0.014 perm_p=0.9190 q_bh=0.9190 n=54
+    theta  DMN->DMN r=+0.328 perm_p=0.0140 q_bh=0.0800 n=54
+    theta  DMN->CEN r=-0.229 perm_p=0.0870 q_bh=0.1900 n=54
+    theta  CEN->DMN r=+0.217 perm_p=0.0950 q_bh=0.1900 n=54
+    theta  CEN->CEN r=-0.244 perm_p=0.0730 q_bh=0.1825 n=54
+    alpha  DMN->DMN r=-0.390 perm_p=0.0040 q_bh=0.0700 n=54
+    alpha  DMN->CEN r=+0.261 perm_p=0.0580 q_bh=0.1825 n=54
+    alpha  CEN->DMN r=-0.260 perm_p=0.0670 q_bh=0.1825 n=54
+    alpha  CEN->CEN r=+0.320 perm_p=0.0160 q_bh=0.0800 n=54
+    beta   DMN->DMN r=-0.156 perm_p=0.2850 q_bh=0.4071 n=54
+    beta   DMN->CEN r=+0.085 perm_p=0.5430 q_bh=0.6078 n=54
+    beta   CEN->DMN r=-0.123 perm_p=0.3550 q_bh=0.4733 n=54
+    beta   CEN->CEN r=+0.150 perm_p=0.2640 q_bh=0.4062 n=54
+    gamma  DMN->DMN r=-0.288 perm_p=0.0490 q_bh=0.1825 n=54
+    gamma  DMN->CEN r=-0.159 perm_p=0.2440 q_bh=0.4062 n=54
+    gamma  CEN->DMN r=-0.082 perm_p=0.5470 q_bh=0.6078 n=54
+    gamma  CEN->CEN r=+0.353 perm_p=0.0070 q_bh=0.0700 n=54
+  -- ASC11_UNITY --
+    delta  DMN->DMN r=+0.102 perm_p=0.4720 q_bh=0.4968 n=52
+    delta  DMN->CEN r=-0.245 perm_p=0.0740 q_bh=0.1889 n=52
+    delta  CEN->DMN r=+0.133 perm_p=0.3780 q_bh=0.4200 n=52
+    delta  CEN->CEN r=-0.018 perm_p=0.8890 q_bh=0.8890 n=52
+    theta  DMN->DMN r=+0.301 perm_p=0.0340 q_bh=0.1700 n=52
+    theta  DMN->CEN r=-0.262 perm_p=0.0820 q_bh=0.1889 n=52
+    theta  CEN->DMN r=+0.238 perm_p=0.1160 q_bh=0.1933 n=52
+    theta  CEN->CEN r=-0.228 perm_p=0.1130 q_bh=0.1933 n=52
+    alpha  DMN->DMN r=-0.319 perm_p=0.0190 q_bh=0.1700 n=52
+    alpha  DMN->CEN r=+0.275 perm_p=0.0330 q_bh=0.1700 n=52
+    alpha  CEN->DMN r=-0.240 perm_p=0.0850 q_bh=0.1889 n=52
+    alpha  CEN->CEN r=+0.249 perm_p=0.0720 q_bh=0.1889 n=52
+    beta   DMN->DMN r=-0.231 perm_p=0.1030 q_bh=0.1933 n=52
+    beta   DMN->CEN r=+0.166 perm_p=0.2440 q_bh=0.3400 n=52
+    beta   CEN->DMN r=-0.162 perm_p=0.2550 q_bh=0.3400 n=52
+    beta   CEN->CEN r=+0.168 perm_p=0.2390 q_bh=0.3400 n=52
+    gamma  DMN->DMN r=-0.285 perm_p=0.0480 q_bh=0.1889 n=52
+    gamma  DMN->CEN r=-0.142 perm_p=0.3320 q_bh=0.3906 n=52
+    gamma  CEN->DMN r=-0.145 perm_p=0.2770 q_bh=0.3463 n=52
+    gamma  CEN->CEN r=+0.401 perm_p=0.0010 q_bh=0.0200 n=52 *
+  -- ASC11_BLISSFUL --
+    delta  DMN->DMN r=+0.117 perm_p=0.4240 q_bh=0.6523 n=53
+    delta  DMN->CEN r=-0.103 perm_p=0.4660 q_bh=0.6657 n=53
+    delta  CEN->DMN r=-0.021 perm_p=0.8710 q_bh=0.9358 n=53
+    delta  CEN->CEN r=+0.028 perm_p=0.8460 q_bh=0.9358 n=53
+    theta  DMN->DMN r=+0.300 perm_p=0.0290 q_bh=0.1933 n=53
+    theta  DMN->CEN r=-0.144 perm_p=0.3040 q_bh=0.6367 n=53
+    theta  CEN->DMN r=+0.136 perm_p=0.3260 q_bh=0.6367 n=53
+    theta  CEN->CEN r=-0.200 perm_p=0.1360 q_bh=0.3400 n=53
+    alpha  DMN->DMN r=-0.371 perm_p=0.0060 q_bh=0.1200 n=53
+    alpha  DMN->CEN r=+0.209 perm_p=0.1150 q_bh=0.3286 n=53
+    alpha  CEN->DMN r=-0.239 perm_p=0.0810 q_bh=0.2700 n=53
+    alpha  CEN->CEN r=+0.321 perm_p=0.0150 q_bh=0.1500 n=53
+    beta   DMN->DMN r=-0.071 perm_p=0.6220 q_bh=0.7775 n=53
+    beta   DMN->CEN r=-0.010 perm_p=0.9510 q_bh=0.9510 n=53
+    beta   CEN->DMN r=-0.075 perm_p=0.6120 q_bh=0.7775 n=53
+    beta   CEN->CEN r=+0.126 perm_p=0.3820 q_bh=0.6367 n=53
+    gamma  DMN->DMN r=-0.245 perm_p=0.0650 q_bh=0.2700 n=53
+    gamma  DMN->CEN r=-0.120 perm_p=0.3710 q_bh=0.6367 n=53
+    gamma  CEN->DMN r=-0.018 perm_p=0.8890 q_bh=0.9358 n=53
+    gamma  CEN->CEN r=+0.242 perm_p=0.0730 q_bh=0.2700 n=53
+  -- ASC11_INSIGHTFUL --
+    delta  DMN->DMN r=-0.013 perm_p=0.9280 q_bh=0.9910 n=50
+    delta  DMN->CEN r=-0.009 perm_p=0.9590 q_bh=0.9910 n=50
+    delta  CEN->DMN r=-0.097 perm_p=0.5170 q_bh=0.9388 n=50
+    delta  CEN->CEN r=+0.115 perm_p=0.4140 q_bh=0.9200 n=50
+    theta  DMN->DMN r=+0.040 perm_p=0.7880 q_bh=0.9388 n=50
+    theta  DMN->CEN r=+0.038 perm_p=0.7980 q_bh=0.9388 n=50
+    theta  CEN->DMN r=+0.001 perm_p=0.9910 q_bh=0.9910 n=50
+    theta  CEN->CEN r=-0.046 perm_p=0.7370 q_bh=0.9388 n=50
+    alpha  DMN->DMN r=-0.243 perm_p=0.1050 q_bh=0.5400 n=50
+    alpha  DMN->CEN r=+0.152 perm_p=0.3040 q_bh=0.7600 n=50
+    alpha  CEN->DMN r=-0.159 perm_p=0.2750 q_bh=0.7600 n=50
+    alpha  CEN->CEN r=+0.203 perm_p=0.1640 q_bh=0.5533 n=50
+    beta   DMN->DMN r=-0.201 perm_p=0.1660 q_bh=0.5533 n=50
+    beta   DMN->CEN r=+0.287 perm_p=0.0450 q_bh=0.5400 n=50
+    beta   CEN->DMN r=-0.045 perm_p=0.7740 q_bh=0.9388 n=50
+    beta   CEN->CEN r=-0.071 perm_p=0.6230 q_bh=0.9388 n=50
+    gamma  DMN->DMN r=-0.228 perm_p=0.1080 q_bh=0.5400 n=50
+    gamma  DMN->CEN r=-0.065 perm_p=0.6790 q_bh=0.9388 n=50
+    gamma  CEN->DMN r=-0.089 perm_p=0.5420 q_bh=0.9388 n=50
+    gamma  CEN->CEN r=+0.260 perm_p=0.0880 q_bh=0.5400 n=50
+  -- ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL --
+    delta  DMN->DMN r=+0.098 perm_p=0.4610 q_bh=0.5122 n=53
+    delta  DMN->CEN r=-0.197 perm_p=0.1470 q_bh=0.3267 n=53
+    delta  CEN->DMN r=+0.047 perm_p=0.7320 q_bh=0.7705 n=53
+    delta  CEN->CEN r=+0.038 perm_p=0.8020 q_bh=0.8020 n=53
+    theta  DMN->DMN r=+0.291 perm_p=0.0470 q_bh=0.1567 n=53
+    theta  DMN->CEN r=-0.159 perm_p=0.2750 q_bh=0.3813 n=53
+    theta  CEN->DMN r=+0.154 perm_p=0.2820 q_bh=0.3813 n=53
+    theta  CEN->CEN r=-0.203 perm_p=0.1430 q_bh=0.3267 n=53
+    alpha  DMN->DMN r=-0.432 perm_p=0.0010 q_bh=0.0200 n=53 *
+    alpha  DMN->CEN r=+0.301 perm_p=0.0210 q_bh=0.0960 n=53
+    alpha  CEN->DMN r=-0.304 perm_p=0.0240 q_bh=0.0960 n=53
+    alpha  CEN->CEN r=+0.364 perm_p=0.0050 q_bh=0.0333 n=53 *
+    beta   DMN->DMN r=-0.160 perm_p=0.2470 q_bh=0.3813 n=53
+    beta   DMN->CEN r=+0.108 perm_p=0.4520 q_bh=0.5122 n=53
+    beta   CEN->DMN r=-0.149 perm_p=0.2860 q_bh=0.3813 n=53
+    beta   CEN->CEN r=+0.159 perm_p=0.2420 q_bh=0.3813 n=53
+    gamma  DMN->DMN r=-0.276 perm_p=0.0590 q_bh=0.1686 n=53
+    gamma  DMN->CEN r=-0.151 perm_p=0.2800 q_bh=0.3813 n=53
+    gamma  CEN->DMN r=-0.127 perm_p=0.3830 q_bh=0.4788 n=53
+    gamma  CEN->CEN r=+0.384 perm_p=0.0040 q_bh=0.0333 n=53 *
+
+=== STEPS 2/6: multi-feature LOO ridge, delta (10k perm primary / 1k extra) ===
+  -- include=density --
+    [density] MEQ30_MEAN                       n=56 ridge_delta r=+0.041 perm_p=0.8460 | power-only r=+0.017 perm_p=0.9410
+    [density] EDI_TWO                          n=54 ridge_delta r=+0.189 perm_p=0.3556 | power-only r=-0.147 perm_p=0.4320
+    [density] ASC11_COMPOSITE_BLISSFUL_UNITY   n=54 ridge_delta r=+0.306 perm_p=0.1238 | power-only r=+0.034 perm_p=0.8460
+    [density] ASC11_UNITY                      n=52 ridge_delta r=+0.328 perm_p=0.1070 | power-only r=-0.062 perm_p=0.7210
+    [density] ASC11_BLISSFUL                   n=53 ridge_delta r=+0.129 perm_p=0.5120 | power-only r=-0.004 perm_p=0.9850
+    [density] ASC11_INSIGHTFUL                 n=50 ridge_delta r=+0.030 perm_p=0.8880 | power-only r=+0.043 perm_p=0.8380
+    [density] ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 ridge_delta r=+0.306 perm_p=0.1170 | power-only r=+0.067 perm_p=0.7330
+  -- include=all --
+    [all] MEQ30_MEAN                       n=56 ridge_delta r=+0.142 perm_p=0.4417 | power-only r=+nan perm_p=nan
+    [all] EDI_TWO                          n=54 ridge_delta r=+0.103 perm_p=0.5907 | power-only r=+nan perm_p=nan
+    [all] ASC11_COMPOSITE_BLISSFUL_UNITY   n=54 ridge_delta r=+0.421 perm_p=0.0208 | power-only r=+nan perm_p=nan
+    [all] ASC11_UNITY                      n=52 ridge_delta r=+0.406 perm_p=0.0230 | power-only r=+nan perm_p=nan
+    [all] ASC11_BLISSFUL                   n=53 ridge_delta r=+0.381 perm_p=0.0470 | power-only r=+nan perm_p=nan
+    [all] ASC11_INSIGHTFUL                 n=50 ridge_delta r=-0.090 perm_p=0.6770 | power-only r=+nan perm_p=nan
+    [all] ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 ridge_delta r=+0.411 perm_p=0.0300 | power-only r=+nan perm_p=nan
+
+=== STEP 3: broadband(12) + band(40) combined ridge ===
+    MEQ30_MEAN                       n=56 r(broad+band)=+0.217 perm_p=0.2299 | r(broad-only)=-0.169
+    EDI_TWO                          n=54 r(broad+band)=+0.082 perm_p=0.6577 | r(broad-only)=-0.513
+    ASC11_COMPOSITE_BLISSFUL_UNITY   n=54 r(broad+band)=+0.178 perm_p=0.3379 | r(broad-only)=-0.363
+    ASC11_UNITY                      n=52 r(broad+band)=+0.202 perm_p=0.2650 | r(broad-only)=-0.357
+    ASC11_BLISSFUL                   n=53 r(broad+band)=+0.137 perm_p=0.4640 | r(broad-only)=-0.298
+    ASC11_INSIGHTFUL                 n=50 r(broad+band)=+0.056 perm_p=0.7790 | r(broad-only)=+0.041
+    ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r(broad+band)=+0.254 perm_p=0.1870 | r(broad-only)=-0.331
+
+=== STEP 4: per-edge (240) edge-delta vs score, BH-FDR per (band x task x outcome) ===
+    delta  MEQ30_MEAN                       FDR-sig edges at q<0.05: 0
+    theta  MEQ30_MEAN                       FDR-sig edges at q<0.05: 0
+    alpha  MEQ30_MEAN                       FDR-sig edges at q<0.05: 0
+    beta   MEQ30_MEAN                       FDR-sig edges at q<0.05: 0
+    gamma  MEQ30_MEAN                       FDR-sig edges at q<0.05: 0
+    delta  EDI_TWO                          FDR-sig edges at q<0.05: 0
+    theta  EDI_TWO                          FDR-sig edges at q<0.05: 0
+    alpha  EDI_TWO                          FDR-sig edges at q<0.05: 0
+    beta   EDI_TWO                          FDR-sig edges at q<0.05: 0
+    gamma  EDI_TWO                          FDR-sig edges at q<0.05: 0
+    delta  ASC11_COMPOSITE_BLISSFUL_UNITY   FDR-sig edges at q<0.05: 0
+    theta  ASC11_COMPOSITE_BLISSFUL_UNITY   FDR-sig edges at q<0.05: 0
+    alpha  ASC11_COMPOSITE_BLISSFUL_UNITY   FDR-sig edges at q<0.05: 0
+    beta   ASC11_COMPOSITE_BLISSFUL_UNITY   FDR-sig edges at q<0.05: 0
+    gamma  ASC11_COMPOSITE_BLISSFUL_UNITY   FDR-sig edges at q<0.05: 0
+    delta  ASC11_UNITY                      FDR-sig edges at q<0.05: 0
+    theta  ASC11_UNITY                      FDR-sig edges at q<0.05: 0
+    alpha  ASC11_UNITY                      FDR-sig edges at q<0.05: 0
+    beta   ASC11_UNITY                      FDR-sig edges at q<0.05: 0
+    gamma  ASC11_UNITY                      FDR-sig edges at q<0.05: 0
+    delta  ASC11_BLISSFUL                   FDR-sig edges at q<0.05: 0
+    theta  ASC11_BLISSFUL                   FDR-sig edges at q<0.05: 0
+    alpha  ASC11_BLISSFUL                   FDR-sig edges at q<0.05: 0
+    beta   ASC11_BLISSFUL                   FDR-sig edges at q<0.05: 0
+    gamma  ASC11_BLISSFUL                   FDR-sig edges at q<0.05: 0
+    delta  ASC11_INSIGHTFUL                 FDR-sig edges at q<0.05: 0
+    theta  ASC11_INSIGHTFUL                 FDR-sig edges at q<0.05: 0
+    alpha  ASC11_INSIGHTFUL                 FDR-sig edges at q<0.05: 0
+    beta   ASC11_INSIGHTFUL                 FDR-sig edges at q<0.05: 0
+    FDR-sig gamma  ASC11_INSIGHTFUL                 edge ch3->ch7 r=+0.504 p=0.0002 q=0.0230
+    FDR-sig gamma  ASC11_INSIGHTFUL                 edge ch4->ch7 r=+0.512 p=0.0001 q=0.0230
+    FDR-sig gamma  ASC11_INSIGHTFUL                 edge ch13->ch7 r=+0.473 p=0.0005 q=0.0418
+    gamma  ASC11_INSIGHTFUL                 FDR-sig edges at q<0.05: 3
+    delta  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL FDR-sig edges at q<0.05: 0
+    FDR-sig theta  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL edge ch0->ch4 r=+0.428 p=0.0014 q=0.0401
+    FDR-sig theta  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL edge ch1->ch4 r=+0.426 p=0.0015 q=0.0401
+    FDR-sig theta  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL edge ch3->ch4 r=+0.445 p=0.0008 q=0.0401
+    FDR-sig theta  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL edge ch7->ch4 r=+0.433 p=0.0012 q=0.0401
+    FDR-sig theta  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL edge ch8->ch4 r=+0.455 p=0.0006 q=0.0401
+    FDR-sig theta  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL edge ch9->ch4 r=+0.419 p=0.0018 q=0.0434
+    FDR-sig theta  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL edge ch12->ch4 r=+0.429 p=0.0013 q=0.0401
+    FDR-sig theta  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL edge ch13->ch4 r=+0.425 p=0.0015 q=0.0401
+    FDR-sig theta  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL edge ch14->ch4 r=+0.470 p=0.0004 q=0.0401
+    FDR-sig theta  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL edge ch15->ch4 r=+0.470 p=0.0004 q=0.0401
+    theta  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL FDR-sig edges at q<0.05: 10
+    alpha  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL FDR-sig edges at q<0.05: 0
+    beta   ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL FDR-sig edges at q<0.05: 0
+    gamma  ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL FDR-sig edges at q<0.05: 0
+  wrote /home/caspa/Documents/Documents/A_Casper/Brein/A_Monash/EEG_modelling/data/plots_by_area/proposal_framework/var16_freq_merged_outputs_full/var16_freq_edge_delta_correlations_meditation.csv (8400 rows)
+/home/caspa/Projects/EEG_modelling/analysis/var16_freq_score.py:310: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  fig.tight_layout()
+  wrote /home/caspa/Documents/Documents/A_Casper/Brein/A_Monash/EEG_modelling/data/plots_by_area/proposal_framework/var16_freq_merged_outputs_full/var16_freq_edge_delta_correlations_meditation.png
+
+=== STEP 5: partial r of block-dens-delta | {broadband DMN->CEN dens delta, band power delta} ===
+  -- partial r significant at p<0.05 (meditation) --
+    gamma  CEN->CEN ASC11_UNITY                      r0=+0.401 pr=+0.422 p=0.0020 n=52
+    alpha  DMN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r0=-0.432 pr=-0.402 p=0.0031 n=53
+    gamma  CEN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r0=+0.384 pr=+0.384 p=0.0050 n=53
+    alpha  DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY   r0=-0.390 pr=-0.367 p=0.0068 n=54
+    alpha  DMN->DMN MEQ30_MEAN                       r0=-0.351 pr=-0.359 p=0.0071 n=56
+    gamma  CEN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY   r0=+0.353 pr=+0.365 p=0.0072 n=54
+    alpha  DMN->DMN ASC11_BLISSFUL                   r0=-0.371 pr=-0.365 p=0.0078 n=53
+    gamma  CEN->CEN EDI_TWO                          r0=+0.280 pr=+0.338 p=0.0132 n=54
+    alpha  CEN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r0=+0.364 pr=+0.340 p=0.0137 n=53
+    gamma  CEN->CEN MEQ30_MEAN                       r0=+0.285 pr=+0.310 p=0.0211 n=56
+    alpha  CEN->CEN ASC11_BLISSFUL                   r0=+0.321 pr=+0.313 p=0.0240 n=53
+    delta  DMN->CEN ASC11_UNITY                      r0=-0.245 pr=-0.315 p=0.0244 n=52
+    alpha  CEN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY   r0=+0.320 pr=+0.301 p=0.0286 n=54
+    theta  DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY   r0=+0.328 pr=+0.296 p=0.0315 n=54
+    alpha  DMN->DMN EDI_TWO                          r0=-0.293 pr=-0.294 p=0.0326 n=54
+    alpha  CEN->CEN MEQ30_MEAN                       r0=+0.280 pr=+0.284 p=0.0356 n=56
+    theta  DMN->DMN ASC11_UNITY                      r0=+0.301 pr=+0.290 p=0.0390 n=52
+    gamma  DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY   r0=-0.288 pr=-0.282 p=0.0411 n=54
+    gamma  DMN->DMN ASC11_UNITY                      r0=-0.285 pr=-0.278 p=0.0479 n=52
+    theta  DMN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL r0=+0.291 pr=+0.275 p=0.0489 n=53
+
+done

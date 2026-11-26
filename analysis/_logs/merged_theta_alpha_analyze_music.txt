@@ -1,0 +1,16 @@
+=== DMN->CEN density change ses02-ses01, per band (music) ===
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/scipy/_lib/_util.py:880: SmallSampleWarning: One or more sample arguments is too small; all returned values will be NaN. See documentation for sample size requirements.
+  return fun(*args, **kwargs)
+/home/caspa/Projects/EEG_modelling/analysis/var16_freq_analyze.py:31: RuntimeWarning: Mean of empty slice
+  res.append((b,float(x.mean()),float(np.median(x)),float(w.pvalue),float((x<0).mean())))
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+Traceback (most recent call last):
+  File "/home/caspa/Projects/EEG_modelling/analysis/var16_freq_analyze.py", line 32, in <module>
+    pv=np.array([r[3] for r in res]); q=st.false_discovery_control(pv)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caspa/miniconda3/envs/EEG/lib/python3.12/site-packages/scipy/stats/_morestats.py", line 5018, in false_discovery_control
+    raise ValueError("All values in `ps` must lie between 0. and 1.")
+ValueError: All values in `ps` must lie between 0. and 1.

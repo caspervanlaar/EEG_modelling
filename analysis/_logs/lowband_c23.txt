@@ -1,0 +1,18 @@
+
+===== STAGE 3b (C2+C3): channel-relabel & edge-shuffle nulls =====
+  C2/C3 rest     gamma/DMN->CEN MEQ30_MEAN       n=56 r_obs=-0.319 C2 relabel p=0.008  C3 edge-shuffle p=0.017
+  C2/C3 meditation gamma/CEN->CEN ASC11_UNITY      n=52 r_obs=+0.401 C2 relabel p=0.007  C3 edge-shuffle p=0.002
+  C2/C3 meditation alpha/DMN->DMN MEQ30_MEAN       n=56 r_obs=-0.351 C2 relabel p=0.002  C3 edge-shuffle p=0.006
+  C2/C3 meditation alpha/DMN->DMN ASC11_COMPOSITE_BLISSFUL_UNITY n=54 r_obs=-0.390 C2 relabel p=0.003  C3 edge-shuffle p=0.003
+  C2/C3 meditation alpha/DMN->DMN ASC11_BLISSFUL   n=53 r_obs=-0.371 C2 relabel p=0.001  C3 edge-shuffle p=0.004
+  C2/C3 meditation alpha/DMN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r_obs=-0.432 C2 relabel p=0.004  C3 edge-shuffle p=0.000
+  C2/C3 meditation alpha/DMN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r_obs=+0.301 C2 relabel p=0.033  C3 edge-shuffle p=0.025
+  C2/C3 meditation alpha/CEN->DMN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r_obs=-0.304 C2 relabel p=0.055  C3 edge-shuffle p=0.027
+  C2/C3 meditation alpha/CEN->CEN ASC11_COMPOSITE_BLISSFUL_UNITY n=54 r_obs=+0.320 C2 relabel p=0.021  C3 edge-shuffle p=0.017
+  C2/C3 meditation alpha/CEN->CEN ASC11_BLISSFUL   n=53 r_obs=+0.321 C2 relabel p=0.007  C3 edge-shuffle p=0.018
+  C2/C3 meditation alpha/CEN->CEN ASC11_COMPOSITE_ASSOCIATIVE_BLISFFUL_UNITY_SPIRITUAL n=53 r_obs=+0.364 C2 relabel p=0.014  C3 edge-shuffle p=0.009
+  C2/C3 movie    theta/DMN->DMN EDI_TWO          n=52 r_obs=+0.338 C2 relabel p=0.013  C3 edge-shuffle p=0.016
+
+  wrote /home/caspa/Documents/Documents/A_Casper/Brein/A_Monash/EEG_modelling/data/plots_by_area/proposal_framework/robust_lowband_c23/var16_robust_summary.csv (24 rows)
+
+done

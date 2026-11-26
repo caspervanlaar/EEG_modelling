@@ -1,0 +1,118 @@
+{
+  "id": "eeg_modelling",
+  "project_name": "EEG modelling",
+  "category": "Content",
+  "accent_color": "#1e40af",
+  "last_updated": "2026-11-26",
+  "overall_progress_pct": 30,
+  "summary": "Project folder EEG_modelling tracked as spoke.",
+  "kpis": [
+    {
+      "label": "Files",
+      "value": "15",
+      "target": "-",
+      "unit": "files"
+    }
+  ],
+  "chart": null,
+  "clickable_items": [
+    {
+      "title": "EEG_modelling",
+      "status": "Todo",
+      "type": "folder",
+      "target_path": "../Projects/EEG_modelling"
+    }
+  ],
+  "charts": [],
+  "activity": [
+    {
+      "date": "2026-11-15",
+      "count": 5
+    },
+    {
+      "date": "2026-11-10",
+      "count": 4
+    },
+    {
+      "date": "2026-11-09",
+      "count": 4
+    },
+    {
+      "date": "2026-11-06",
+      "count": 2
+    },
+    {
+      "date": "2026-11-04",
+      "count": 4
+    },
+    {
+      "date": "2026-11-03",
+      "count": 1
+    },
+    {
+      "date": "2026-11-01",
+      "count": 2
+    },
+    {
+      "date": "2026-10-31",
+      "count": 4
+    },
+    {
+      "date": "2026-10-22",
+      "count": 5
+    },
+    {
+      "date": "2026-10-18",
+      "count": 5
+    },
+    {
+      "date": "2026-10-15",
+      "count": 3
+    },
+    {
+      "date": "2026-10-05",
+      "count": 3
+    },
+    {
+      "date": "2026-10-02",
+      "count": 1
+    },
+    {
+      "date": "2026-09-29",
+      "count": 2
+    },
+    {
+      "date": "2026-09-26",
+      "count": 2
+    },
+    {
+      "date": "2026-09-24",
+      "count": 3
+    },
+    {
+      "date": "2026-09-22",
+      "count": 4
+    }
+  ],
+  "goals": [
+    {
+      "id": "g1",
+      "title": "Complete project",
+      "target_date": "2027-02-30",
+      "status": "In Progress",
+      "notes": "",
+      "start_date": "2027-02-15",
+      "start": "2027-02-15"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "m1",
+      "goal_id": "g1",
+      "title": "Article to Devon",
+      "start": "2026-12-10",
+      "due": "2026-12-05",
+      "status": "Todo"
+    }
+  ]
+}
